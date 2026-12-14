@@ -17,6 +17,9 @@ async def main():
         await conn.execute("INSERT INTO import_batches(id,unit_id,uploaded_by,file_name,file_sha256,file_size,row_count) VALUES($1,$2,$3,'a.xlsx',repeat('a',64),1,1),($4,$5,$6,'b.xlsx',repeat('b',64),1,1)",B1,U1,A1,B2,U2,A2)
         await conn.execute("INSERT INTO payments(unit_id,source_batch_id,source_row_sha256,employee_internal_id,payment_date,income_type,gross_income_vnd,withholding_tax_vnd,source_document_ref) VALUES($1,$2,repeat('1',64),'EMP-A','2026-10-01','DEMO',100,0,'A'),($3,$4,repeat('2',64),'EMP-B','2026-10-01','DEMO',200,0,'B')",U1,B1,U2,B2)
         await conn.execute("SET LOCAL ROLE tncn_app")
+        await conn.execute("SELECT set_config('app.google_sub',$1,true)","sub-a")
+        users = await conn.fetch("SELECT email FROM users")
+        assert [row["email"] for row in users] == ["a@example.invalid"], users
         await conn.execute("SELECT set_config('app.current_user_id',$1,true)",A1)
         units = await conn.fetch("SELECT id FROM units")
         memberships = await conn.fetch("SELECT unit_id FROM memberships")
