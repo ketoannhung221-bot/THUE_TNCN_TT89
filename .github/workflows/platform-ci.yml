@@ -43,9 +43,11 @@ jobs:
               conn = await asyncpg.connect("postgresql://tncn:ci-password@localhost:5432/tncn")
               await conn.execute(pathlib.Path("migrations/001_init.sql").read_text())
               await conn.execute(pathlib.Path("migrations/002_tenant_rls.sql").read_text())
+              await conn.execute(pathlib.Path("dev/003_local_app_role.sql").read_text())
               await conn.close()
           asyncio.run(main())
           PY
+      - run: docker compose -f ../docker-compose.yml config --quiet
       - run: python tests/rls_smoke.py
       - run: ruff check app tests
       - run: pytest -q
