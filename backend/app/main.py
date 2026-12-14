@@ -9,7 +9,7 @@ from .audit import write_audit
 from .config import settings
 from .db import get_db
 from .imports import parse_payment_workbook
-from .models import Approval, AuditEvent, BatchStatus, ImportBatch, ImportRow, Membership, Payment, Role
+from .models import Approval, AuditEvent, BatchStatus, ImportBatch, ImportRow, Membership, Payment, Role, Unit
 from .security import Principal, current_principal
 
 app=FastAPI(title="THUE_TNCN_HCSN Platform API",version="0.2.0",docs_url="/docs")
@@ -23,8 +23,8 @@ async def trace_middleware(request: Request,call_next):
 async def unit_access(unit_id: str,principal: Principal,db: AsyncSession,allowed: set[Role]|None=None):
     try: uid=uuid.UUID(unit_id)
     except ValueError as exc: raise HTTPException(400,"Invalid unit id") from exc
-    membership=await db.scalar(select(Membership).where(Membership.unit_id==uid,
-        Membership.user_id==principal.user.id,Membership.active.is_(True)))
+    membership=await db.scalar(select(Membership).join(Unit,Unit.id==Membership.unit_id).where(Membership.unit_id==uid,
+        Unit.active.is_(True),Membership.user_id==principal.user.id,Membership.active.is_(True)))
     if membership is None or (allowed is not None and membership.role not in allowed):
         raise HTTPException(403,"Unit access denied")
     return membership
