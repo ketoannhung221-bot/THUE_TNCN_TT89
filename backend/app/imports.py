@@ -21,7 +21,7 @@ def parse_payment_workbook(raw: bytes):
         book=load_workbook(io.BytesIO(raw),read_only=True,data_only=False,keep_links=False); sheet=book.active
         headers=tuple(str(c.value or "").strip() for c in next(sheet.iter_rows(min_row=1,max_row=1)))
         if headers!=HEADERS: raise HTTPException(422,{"message":"Template headers do not match","expected":HEADERS})
-        rows=[]; seen_hashes=set()
+        rows=[]
         for row_no,cells in enumerate(sheet.iter_rows(min_row=2),start=2):
             if all(c.value is None for c in cells): continue
             if row_no>settings.max_import_rows+1: raise HTTPException(413,"Import exceeds row limit")
@@ -37,9 +37,8 @@ def parse_payment_workbook(raw: bytes):
                 payload={"payment_date":raw_date.isoformat(),"employee_internal_id":str(employee).strip(),
                     "income_type":str(income_type).strip(),"gross_income_vnd":str(gross_d),
                     "withholding_tax_vnd":str(withheld_d),"source_document_ref":str(source).strip()}
-                row_hash=hashlib.sha256(json.dumps(payload,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
-                if row_hash in seen_hashes: raise ValueError("Duplicate data row")
-                seen_hashes.add(row_hash)
+                row_material=f"{digest}:{row_no}:"+json.dumps(payload,sort_keys=True,ensure_ascii=False)
+                row_hash=hashlib.sha256(row_material.encode()).hexdigest()
                 rows.append({"row_number":row_no,"payload":payload,"row_sha256":row_hash})
             except (ValueError,TypeError,InvalidOperation) as exc:
                 raise HTTPException(422,{"row":row_no,"message":str(exc)}) from exc
