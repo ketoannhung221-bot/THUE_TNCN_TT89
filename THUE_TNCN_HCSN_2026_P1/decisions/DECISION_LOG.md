@@ -30,3 +30,6 @@
 
 
 | DEC-016 | 2026-12-14 | Ghi nhận thử đối chiếu từng trang bản Công báo và bản ký Chính phủ của NĐ252/NĐ253 nhưng chưa thể thực hiện do công cụ đọc PDF lỗi/không render | ACTIVE | NĐ252: 0/133 trang được so sánh; NĐ253: chỉ đọc được trang đầu PDF Công báo, không đọc được PDF ký Chính phủ trong phiên so sánh, 0/61 trang được so sánh. Không suy ra đồng nhất từ metadata; BLK-015 tiếp tục OPEN. |
+
+
+| DEC-017 | 2026-12-14 | Thay phương pháp đọc PDF bằng quy trình trích xuất độc lập có thể tái lập | ACTIVE | Đã thêm tools/compare_official_decrees.py và workflow .github/workflows/official-decree-compare.yml trên branch. Script tải 4 nguồn PDF/DOCX chính thức, lưu SHA-256, trích xuất PDF bằng pypdf, OCR trang ít text bằng Tesseract vie+eng, trích DOCX bằng python-docx, so sánh từng trang và xuất artifact. Workflow chưa được xác nhận chạy; chưa có kết quả hoặc biên bản so sánh thực tế. BLK-015 giữ OPEN. |
