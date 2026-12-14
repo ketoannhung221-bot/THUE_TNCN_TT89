@@ -33,6 +33,7 @@ class Membership(Base):
     active: Mapped[bool]=mapped_column(Boolean,default=True)
 class ImportBatch(Base):
     __tablename__="import_batches"
+    __table_args__=(UniqueConstraint("unit_id","file_sha256",name="uq_import_batch_file_per_unit"),)
     id: Mapped[uuid.UUID]=mapped_column(UUID(as_uuid=True),primary_key=True,default=uuid.uuid4)
     unit_id: Mapped[uuid.UUID]=mapped_column(ForeignKey("units.id",ondelete="RESTRICT"),index=True)
     uploaded_by: Mapped[uuid.UUID]=mapped_column(ForeignKey("users.id",ondelete="RESTRICT"))
