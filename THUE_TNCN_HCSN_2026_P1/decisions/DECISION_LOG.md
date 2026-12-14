@@ -14,3 +14,5 @@
 | DEC-010 | 2026-12-14 | Ghi nhận trực tiếp các trang đã kiểm tra của bản ký NĐ252/NĐ253 và nội dung đính chính QĐ2551; không đóng gate | ACTIVE | NĐ252/NĐ253 chưa đọc toàn văn; TT89 và phụ lục chưa đối chiếu toàn bộ; QĐ2551 chỉ hoàn tất phần nội dung đính chính tại khoản 5 Điều 99 |
 
 | DEC-011 | 2026-12-14 | Tạo bảng điều khoản làm việc từ các trang bản ký đã trực tiếp kiểm tra của NĐ252 và NĐ253; tiếp tục giữ gate mở | ACTIVE | Bảng có lưu vị trí điều/khoản và phạm vi đã xem; chưa đọc toàn văn, chưa kiểm tra hết ngoại lệ, chưa có thẩm định độc lập |
+
+| DEC-012 | 2026-12-14 | Giữ Step 1 IN PROGRESS; chưa chuyển sang Step 2 TT89/QĐ2551 vì chưa đọc toàn văn NĐ252/NĐ253, chưa bóc đủ Điều 67(4), chưa đối chiếu nội dung bản ký Công báo theo từng trang | ACTIVE | Đã xem bổ sung Điều 10–12 NĐ252 và Điều 47–51, 66–70 NĐ253; metadata Công báo 401/402 khớp nhưng tệp Công báo không trích xuất được để so sánh nội dung từng chữ. P2, Tax Engine, XML và đóng gate tiếp tục bị cấm |
