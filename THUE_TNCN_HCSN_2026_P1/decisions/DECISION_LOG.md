@@ -27,3 +27,6 @@
 
 
 | DEC-015 | 2026-12-14 | Tạo bảng trạng thái cho từng điều của NĐ252/NĐ253 và kiểm tra chéo Article Map, Source Manifest, Blocker Register, Decision Log | ACTIVE | Đã lập 146 dòng trạng thái (NĐ252: 76 điều; NĐ253: 70 điều), trong đó 35 điều VERIFIED_PARTIAL và 111 điều OPEN; chưa có điều nào VERIFIED đầy đủ. Tài liệu kiểm tra nhất quán ghi rõ BLK-015 vẫn OPEN, NĐ252 chưa so sánh được 0/133 trang do lỗi công cụ PDF, NĐ253 đang chờ kết quả; không chuyển P2/Tax Engine/XML/eTax. |
+
+
+| DEC-016 | 2026-12-14 | Ghi nhận thử đối chiếu từng trang bản Công báo và bản ký Chính phủ của NĐ252/NĐ253 nhưng chưa thể thực hiện do công cụ đọc PDF lỗi/không render | ACTIVE | NĐ252: 0/133 trang được so sánh; NĐ253: chỉ đọc được trang đầu PDF Công báo, không đọc được PDF ký Chính phủ trong phiên so sánh, 0/61 trang được so sánh. Không suy ra đồng nhất từ metadata; BLK-015 tiếp tục OPEN. |
