@@ -24,3 +24,6 @@
 
 
 | DEC-014 | 2026-12-14 | Ghi nhận đã truy cập/tải được PDF và DOCX Công báo chính thức của NĐ252 (Công báo 401) và NĐ253 (Công báo 402); bổ sung bóc tách các viện dẫn Điều 56(2),(3),(5) và Điều 57(5)(b),(d), 57(6)(c),(d),(đ) của NĐ253 | ACTIVE | Các tệp Công báo hiện đã truy cập được qua CDN chính thức; tuy nhiên chưa hoàn thành so sánh từng trang với PDF ký Chính phủ. Điều 56–57 được đọc trực tiếp trên PDF ký Chính phủ trang in 43–48. BLK-015 tiếp tục OPEN; toàn văn hai Nghị định và thẩm định độc lập còn thiếu. |
+
+
+| DEC-015 | 2026-12-14 | Tạo bảng trạng thái cho từng điều của NĐ252/NĐ253 và kiểm tra chéo Article Map, Source Manifest, Blocker Register, Decision Log | ACTIVE | Đã lập 146 dòng trạng thái (NĐ252: 76 điều; NĐ253: 70 điều), trong đó 35 điều VERIFIED_PARTIAL và 111 điều OPEN; chưa có điều nào VERIFIED đầy đủ. Tài liệu kiểm tra nhất quán ghi rõ BLK-015 vẫn OPEN, NĐ252 chưa so sánh được 0/133 trang do lỗi công cụ PDF, NĐ253 đang chờ kết quả; không chuyển P2/Tax Engine/XML/eTax. |
