@@ -1,12 +1,12 @@
 blocker_id,severity,area,description,evidence_required,status,owner_action
 BLK-001,CRITICAL,LEGAL,Chưa đọc toàn văn và đối chiếu điều khoản của Luật 109/2025/QH15,PDF/official text plus article-level mapping,OPEN,Legal reviewer
-BLK-002,CRITICAL,LEGAL,Chưa đọc toàn văn Luật 09/2026/QH16 và xác định chính xác điều khoản sửa đổi Luật TNCN,Official signed text plus before/after mapping,OPEN,Legal reviewer
+BLK-002,CRITICAL,LEGAL,Đã đọc đủ 02 trang Luật 09; Điều 1 sửa ngưỡng doanh thu thu nhập kinh doanh tại Điều 7 Luật 109; cần hoàn tất mapping hợp nhất và xác minh tác động liên quan,Official signed text plus before/after mapping and consolidated Law 109,PARTIAL_VERIFIED,Legal reviewer
 BLK-003,HIGH,LEGAL,Identifier “Luật 33/2026/QH16” không khớp; Công báo xác định là Nghị quyết 33 về bổ nhiệm Bộ trưởng,User confirmation of intended document or close blocker as not tax-related,OPEN,Project owner
-BLK-004,CRITICAL,LEGAL,Chưa đọc toàn văn NĐ253 và NĐ252 và map điều khoản liên quan tổ chức trả thu nhập,Full official texts and article-level citations,OPEN,Legal reviewer
-BLK-005,HIGH,LEGAL,Chưa đọc toàn văn TT87 và TT89; chưa đối chiếu Quyết định 2551 với nội dung TT89 đã đính chính,Full official texts and correction diff,OPEN,Legal reviewer
+BLK-004,CRITICAL,LEGAL,Đã xác nhận NĐ252 Điều 10(5)(a) và NĐ253 Điều 51(1) cho hạn quyết toán tổ chức 31/03/2027; toàn văn 02 nghị định và các điều khoản khác vẫn cần rà soát,Full official texts and article-level citations beyond deadline provision,PARTIAL_VERIFIED,Legal reviewer
+BLK-005,HIGH,LEGAL,Đã đối chiếu thông tin công bố chính thức về TT89; TT87 chưa đọc toàn văn; chưa đối chiếu bản ký TT89 và QĐ2551 theo từng dòng,Full official texts and correction diff,PARTIAL_VERIFIED,Legal reviewer
 BLK-006,CRITICAL,FORMS,Chưa xác minh field schema, mã chỉ tiêu, kiểu dữ liệu, required/conditional, quan hệ tổng hợp cho 05/QTT và phụ lục,Official annex files and current HTKK/eTax schema,OPEN,Form analyst
-BLK-007,HIGH,FORMS,Chưa xác định chính xác mốc triển khai toàn bộ bộ mẫu TT89 theo Điều 99(2); HTKK notice mới chỉ xác nhận 05/QTT,Official rollout notice and all annex versions,OPEN,Form analyst
-BLK-008,MEDIUM,FORMS,05/KK-TNCN và phụ lục kê khai khấu trừ trong kỳ chưa được xác minh,Official form and instructions,OPEN,Form analyst
+BLK-007,HIGH,FORMS,Đã xác nhận HTKK 5.8.6 hỗ trợ 05/QTT từ 28/11/2026; chưa xác định rollout/version của 05-1,05-2,05-3 và các kênh eTax,Official rollout notice and all annex versions,PARTIAL_VERIFIED,Form analyst
+BLK-008,MEDIUM,FORMS,Đã xác nhận nguồn giải thích TT89 nêu bỏ kỳ khai tháng đối với 05/KK-TNCN; chưa xác minh bản mẫu, kỳ khai còn lại, phụ lục và field schema,Official form and instructions,PARTIAL_VERIFIED,Form analyst
 BLK-009,CRITICAL,ENGINE,Chưa xác minh chính sách làm tròn và định dạng số tiền/thuế trên tờ khai,Exact legal provision and official form/HTKK behavior,OPEN,Tax analyst
 BLK-010,HIGH,ENGINE,Chưa có reviewer độc lập xác nhận biểu thuế, giảm trừ, khấu trừ và test expected outputs,Independent signed review record,OPEN,Independent reviewer
 BLK-011,HIGH,2027,NĐ399 có hiệu lực 01/01/2027; chưa đọc toàn văn và khóa mức lương tối thiểu vùng theo phụ lục,Official PDF and region mapping,OPEN,Payroll analyst
