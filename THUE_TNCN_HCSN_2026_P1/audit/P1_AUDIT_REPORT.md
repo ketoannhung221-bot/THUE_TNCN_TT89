@@ -59,4 +59,12 @@ QĐ2551 được Cục Thuế thông tin là đính chính khoản 5 Điều 99 
 Không chuyển P2, không viết mã engine, không xuất XML/eTax, không gọi đây là hệ thống hoàn chỉnh.
 
 ## 8. Hạn liên quan
-Lịch dự án hiện ghi hạn quyết toán năm 2026 của tổ chức trả thu nhập là 31/03/2027. Mốc này cần đối chiếu toàn văn NĐ252 Điều 10 trước khi đưa thành deadline production. Tại ngày 14/12/2026, đây là hạn sắp tới theo lịch dự án.
+Hạn quyết toán năm 2026 của tổ chức trả thu nhập **đã được xác nhận là 31/03/2027** theo NĐ 252/2026/NĐ-CP Điều 10 khoản 5 điểm a, kết hợp NĐ 253/2026/NĐ-CP Điều 51 khoản 1. Mốc này được xác nhận theo điều khoản và được ghi nhận vào legal-rule registry; việc khóa production vẫn phụ thuộc các blocker toàn văn, biểu mẫu, làm tròn và reviewer độc lập.
+
+
+## 9. Cập nhật rà soát pháp lý và biểu mẫu ngày 14/12/2026
+- Đã đọc trực tiếp Điều 10 NĐ252 trên bản PDF ký chính thức: hạn quyết toán chung là ngày cuối cùng tháng thứ ba; cá nhân trực tiếp quyết toán tiền lương, tiền công có thời hạn riêng ở tháng thứ tư.
+- Đã đối chiếu với Điều 51 NĐ253 được Cổng TTĐT Chính phủ công bố: tổ chức trả thu nhập có trách nhiệm quyết toán năm.
+- Luật 09/2026/QH16 đã được xem đủ 02 trang: Điều 1 sửa quy định về ngưỡng doanh thu thu nhập kinh doanh; không phải sửa biểu thuế lương, tiền công.
+- TT89: nguồn giải thích chính thức xác nhận bỏ kỳ khai tháng đối với 05/KK-TNCN; thông báo GDT xác nhận HTKK 5.8.6 hỗ trợ 05/QTT-TNCN từ 28/11/2026. Chưa xác nhận schema của các phụ lục 05-1/05-2/05-3 hoặc schema 05/KK.
+- Chi tiết bằng chứng, giới hạn và việc còn thiếu tại `audit/P1_LEGAL_FORM_REVIEW_2026-12-14.md`.
