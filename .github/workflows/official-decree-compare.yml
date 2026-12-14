@@ -1,0 +1,34 @@
+name: Official decree PDF extraction and comparison
+on:
+  push:
+    branches:
+      - work/p1-legal-gate-2026-12-14
+    paths:
+      - "tools/compare_official_decrees.py"
+      - ".github/workflows/official-decree-compare.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extract-and-compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF and OCR utilities
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-vie
+      - name: Install Python libraries
+        run: python -m pip install --upgrade requests pypdf python-docx
+      - name: Download, extract and compare official documents
+        run: python tools/compare_official_decrees.py
+      - name: Upload extraction and comparison evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-decree-comparison
+          path: comparison-output/
+          if-no-files-found: warn
+          retention-days: 30
