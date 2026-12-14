@@ -27,20 +27,16 @@ P1 chưa đủ điều kiện đóng. Có thể lập bộ registry và đặc t
 | NĐ 252/2026/NĐ-CP | 30/06/2026; hiệu lực 01/07/2026 | Quản lý thuế, thủ tục và thời hạn | VERIFIED_PARTIAL |
 | TT 87/2026/TT-BTC | 30/06/2026; hiệu lực 01/07/2026 | Hướng dẫn Luật TNCN/NĐ253 | VERIFIED_PARTIAL |
 | TT 89/2026/TT-BTC | 30/06/2026; hiệu lực 01/07/2026 | Quản lý thuế, biểu mẫu | VERIFIED_PARTIAL |
-| QĐ 2551/QĐ-BTC | 15/09/2026; hiệu lực cùng ngày | Đính chính TT89; phạm vi điều chỉnh cần đối chiếu văn bản đính chính gốc | VERIFIED_PARTIAL |
+| QĐ 2551/QĐ-BTC | 15/09/2026; hiệu lực cùng ngày | Đính chính TT89; Cục Thuế xác nhận đính chính khoản 5 Điều 99, liên quan một số mẫu CNKD và xổ số; chưa thấy nêu 05/QTT | VERIFIED_PARTIAL |
 | NĐ 398/2026/NĐ-CP | 29/10/2026; hiệu lực cùng ngày | Hướng dẫn NQ43 về giảm thuế; cần tách phần thu nhập kinh doanh khỏi tiền lương | VERIFIED_PARTIAL |
 | NĐ 399/2026/NĐ-CP | 02/11/2026; hiệu lực 01/01/2027 | Lương tối thiểu cho người lao động theo HĐLĐ; tham số lao động/BHTN năm 2027, không phải biểu thuế TNCN | VERIFIED_PARTIAL |
 
 **Giới hạn:** VERIFIED_PARTIAL chỉ xác nhận metadata và một phần thông tin từ trang chính thức/nguồn đã nêu; không đồng nghĩa đã đọc toàn văn.
 
 ## 4. Biểu mẫu
-Cổng Dịch vụ công Thuế liệt kê:
-- 05/QTT-TNCN.
-- 05-1/BK-QTT-TNCN.
-- 05-2/BK-QTT-TNCN.
-- 05-3/BK-QTT-TNCN.
+Cổng Dịch vụ công Thuế liệt kê 05/QTT-TNCN và 3 phụ lục 05-1/BK-QTT-TNCN, 05-2/BK-QTT-TNCN, 05-3/BK-QTT-TNCN. Cổng ghi cơ chế chuyển tiếp dùng biểu mẫu TT80 cho đến khi triển khai theo khoản 2 Điều 99 TT89. Cục Thuế thông báo HTKK 5.8.6 đáp ứng TT89, trong đó có 05/QTT-TNCN, áp dụng từ 28/11/2026. Chưa đủ căn cứ khóa version và field schema của cả 4 biểu mẫu.
 
-Cổng ghi cơ chế chuyển tiếp: từ 01/07/2026 đến thời điểm triển khai theo khoản 2 Điều 99 TT89, dùng biểu mẫu TT80/2021. Cục Thuế thông báo HTKK 5.8.6 đáp ứng TT89 đối với 05/QTT từ 28/11/2026. Vì vậy, mốc triển khai thực tế có dấu hiệu đã phát sinh; cần lưu bản thông báo và tải bộ cài/biểu mẫu chính thức để khóa version và field schema. Chưa xác minh từng chỉ tiêu.
+QĐ2551 được Cục Thuế thông tin là đính chính khoản 5 Điều 99 TT89, thay một số mẫu CNKD/XSBHĐC. Nội dung thông báo không nêu mẫu 05/QTT và 3 phụ lục; vì vậy chưa có bằng chứng rằng QĐ2551 sửa bộ biểu mẫu quyết toán lương. Kết luận này chỉ giới hạn theo thông báo Cục Thuế, cần đối chiếu bản đính chính ký chính thức trước khi khóa.
 
 05/KK-TNCN: chưa xác minh bản mẫu, chỉ tiêu và phụ lục liên quan trong lượt này.
 
