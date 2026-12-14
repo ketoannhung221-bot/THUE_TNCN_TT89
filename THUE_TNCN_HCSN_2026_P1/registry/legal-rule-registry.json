@@ -26,7 +26,7 @@
     },
     {
       "rule_id": "PIT-PROG-2026-001",
-      "source_id": "SRC-001",
+      "source_id": "SRC-021",
       "article": "9",
       "clause": null,
       "point": null,
@@ -39,7 +39,7 @@
       "income_scope": "salary_and_wages",
       "formula": "progressive_annual_schedule",
       "parameters": {
-        "candidate_annual_brackets_vnd": [
+        "statutory_annual_brackets_vnd": [
           {
             "lower_exclusive": 0,
             "upper_inclusive": 120000000,
@@ -68,13 +68,13 @@
         ]
       },
       "rounding_policy": "PENDING_LEGAL_VERIFICATION",
-      "evidence_status": "VERIFIED_PARTIAL",
+      "evidence_status": "VERIFIED_FROM_GOVT_HOSTED_FULLTEXT_SIGNED_COPY_DIFF_PENDING",
       "approval_status": "DRAFT_NOT_APPROVED",
-      "notes": "Candidate values copied from current project skill summary; not approved for production until full Law 109 text and amendments are checked."
+      "notes": "Annual brackets and rates are transcribed from Article 9 of the Government-hosted 15-page full-text copy of Law 109. Signed Cong Bao copy comparison remains pending; do not promote to production before that comparison and independent review."
     },
     {
       "rule_id": "PIT-DED-2026-001",
-      "source_id": "SRC-001",
+      "source_id": "SRC-021",
       "article": "10",
       "clause": "1",
       "point": "a,b",
@@ -91,9 +91,12 @@
         "candidate_dependent_deduction_monthly_vnd": 6200000
       },
       "rounding_policy": "NOT_APPLICABLE_PENDING",
-      "evidence_status": "VERIFIED_PARTIAL",
+      "evidence_status": "VERIFIED_FROM_GOVT_HOSTED_FULLTEXT_SIGNED_COPY_DIFF_PENDING",
       "approval_status": "DRAFT_NOT_APPROVED",
-      "notes": "Amounts are from project skill summary; verify full text and any subsequent adjustment."
+      "notes": "Personal deduction VND 15.5m/month and dependent deduction VND 6.2m/month are stated in Law 109 Article 10(1). Dependent qualifying-income threshold is separately defined in Circular 87 Article 3; signed Law 109 copy comparison remains pending.",
+      "related_source_ids": [
+        "SRC-020"
+      ]
     },
     {
       "rule_id": "PIT-RED-2026-001",
@@ -162,6 +165,28 @@
       "evidence_status": "VERIFIED_FROM_SIGNED_DECREE_ARTICLE_10_5_A_AND_DECREE_253_ARTICLE_51_1",
       "approval_status": "DRAFT_NOT_APPROVED",
       "notes": "Organization deadline confirmed as 31/03/2027. Do not substitute the fourth-month deadline for individuals directly finalizing salary/wage PIT. This deadline confirmation does not approve the full tax ruleset or production."
+    },
+    {
+      "rule_id": "PIT-DEP-INCOME-THRESHOLD-2026-001",
+      "source_id": "SRC-020",
+      "article": "3",
+      "clause": "1",
+      "point": null,
+      "tax_year_from": 2026,
+      "tax_year_to": 2027,
+      "effective_from": "2026-07-01",
+      "effective_to": null,
+      "event_date_basis": "dependent_average_monthly_income_across_all_sources_in_year",
+      "subject_scope": "dependent_of_resident_individual_claiming_personal_deduction",
+      "income_scope": "dependent_eligibility",
+      "formula": "average_monthly_income_from_all_sources <= 3000000_vnd",
+      "parameters": {
+        "maximum_average_monthly_income_vnd": 3000000
+      },
+      "rounding_policy": "NOT_APPLICABLE",
+      "evidence_status": "VERIFIED_FROM_SIGNED_CIRCULAR_87_ARTICLE_3",
+      "approval_status": "DRAFT_NOT_APPROVED",
+      "notes": "Circular 87 Article 3(1) states the dependent's average monthly income in the year from all sources must not exceed VND 3 million. This is a dependent qualification threshold, not the amount of dependent deduction."
     }
   ]
 }
