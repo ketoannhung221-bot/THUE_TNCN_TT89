@@ -122,3 +122,76 @@ Official evidence:
 5. Obtain independent legal and tax QA sign-off.
 
 **Gate decision:** P1 remains BLOCKED / IN PROGRESS. Only the 31/03/2027 organization deadline is now verified. No P2 engine implementation is authorized by this review.
+
+
+---
+
+## 8. P1.1 incremental evidence review — 14/12/2026
+
+This section records only evidence inspected in this continuation. It does not replace the earlier limitations above.
+
+### 8.1 Decree 252/2026/NĐ-CP — signed PDF pages 21–23 inspected
+
+Official Government legal database metadata confirms instrument 252/2026/NĐ-CP, issued 30/06/2026, effective 01/07/2026, signed by the Deputy Prime Minister Nguyễn Văn Thắng. The attached signed PDF is 133 pages.
+
+Direct page inspection:
+- PDF printed page 21: Article 10(1)–(6). Clause 5(a) sets the annual tax-finalization filing deadline as the last day of the third month from the end of the tax-finalization period. Clause 5(c) separately sets the last day of the fourth month for an individual's direct salary/wage PIT finalization. Clause 5(b) covers specified restructuring/cessation events with a 45-day rule.
+- PDF printed page 22: continuation of Article 10(6) and Articles 10(7)–(10); Article 11 begins.
+- PDF printed page 23: Article 11(1)–(8), cases not required to submit tax returns, including specified exempt-income cases, no-withholding months/quarters in the described circumstances, and cases where the organization did not pay salary/wages. These exceptions require case-specific application; do not infer that every zero-payment quarter is exempt without checking the full clause conditions.
+
+**Deadline disposition:** keep organization annual 2026 finalization date at 31/03/2027. The finalization period ends 31/12/2026; Article 10(5)(a) supplies the third-month rule. Do not substitute the fourth-month deadline in Article 10(5)(c), which is for individuals directly finalizing salary/wage PIT.
+
+**Scope limitation:** only PDF pages 21–23 were directly inspected in this continuation; the complete 133-page decree, its remaining articles and any appendices have not been read end-to-end. Status remains VERIFIED_PARTIAL.
+
+Official source:
+- Legal database: https://vanban.chinhphu.vn/?classid=1&docid=218690&pageid=27160&typegroupid=4
+- Signed PDF: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/252-ndcp.signed.pdf
+
+### 8.2 Decree 253/2026/NĐ-CP — responsibility and settlement rule
+
+Official Government legal database confirms issue date 30/06/2026 and effective date 01/07/2026; attached signed PDF has 61 pages.
+
+Article 51(1)–(4) was cross-checked against the official Government publication dated 04/07/2026:
+- Organizations/individuals paying income and resident individuals receiving salary/wage income are responsible for annual finalization, subject to the exceptions stated in Article 51(1).
+- Article 51(2) sets the cases where an individual may authorize the income payer to finalize, including qualifying employment at one payer and the described secondary income subject to 10% withholding.
+- Article 51(3) requires the individual to finalize directly where they request specified reductions (including Articles 49 reductions) or tax reduction under Article 40.
+- Article 51(4) refers the dossier, procedure and authorization to tax-administration law.
+
+**Scope limitation:** the complete 61-page decree and all annexes have not been read end-to-end. Other substantive provisions (income classification, taxable/exempt items, payment timing, withholding, dependent and insurance deductions) remain open for article-by-article review. Status remains VERIFIED_PARTIAL.
+
+Official source:
+- Legal database and signed PDF: https://vanban.chinhphu.vn/?docid=218684&orggroupid=2&pageid=27160
+- Government publication of Article 51: https://xaydungchinhsach.chinhphu.vn/quy-dinh-quyet-toan-thue-thu-nhap-ca-nhan-119260703162819669.htm
+
+### 8.3 Circular 89/2026/TT-BTC and forms — additional official HTKK evidence
+
+The signed Circular 89 is listed by the Government legal database as issued 30/06/2026, effective 01/07/2026, with a signed PDF attachment. The PDF and its complete appendices were not readable in this pass. Decision 2551/QĐ-BTC is listed in the Official Gazette as issued/effective 15/09/2026, but its signed correction text was not available for line-by-line comparison in this pass.
+
+An official Tax Department HTKK user manual hosted on a provincial Tax Department website was inspected through indexed content:
+- It identifies form 05/KK-TNCN under Circular 89 as effective from Q4/2026.
+- It shows the associated appendix 05-1/PBT-KK-TNCN in the HTKK period-selection interface.
+- The manual's table of contents identifies section 3.5.4 for 05/KK-TNCN, starting at page 73 of the manual; extracted content displays some return indicators, including [14]–[28], their units and summary relationships. This is partial UI/manual evidence, not a complete signed-form schema.
+- The official Tax Service Portal procedure 2.002235 lists both 05/KK-TNCN and 05-1/PBT-KK-TNCN, and states that until the implementation timeline under Article 99(2) TT89, the TT80/2021 forms apply. This confirms the transition mechanism, not that the TT80 form is permanently applicable.
+- The official Tax Service Portal procedure 1.008309 lists 05/QTT-TNCN and appendices 05-1/BK-QTT-TNCN, 05-2/BK-QTT-TNCN, 05-3/BK-QTT-TNCN; until the implementation timeline under Article 99(2) TT89, those forms use TT80/2021 templates. This confirms form identity and transitional rule only, not field-level schemas.
+
+**No field-level schema has been promoted.** Types, lengths, required/conditional rules, precision, XML mapping and cross-form totals remain NOT_SPECIFIED_IN_SOURCE or NOT_VERIFIED for the requested annual forms.
+
+Official sources:
+- HTKK manual (Tax Department provincial site): https://hanoi.gdt.gov.vn/wps/wcm/connect/fc0c41b2-6f11-4314-9db3-41ae00621f14/TaiLieu_HDSD_HTKK_TT89.pdf
+- Procedure 2.002235: https://dichvucong.gdt.gov.vn/tthc/homelogin/chi-tiet-tthc?maTTHC=2.002235
+- Procedure 1.008309: https://dichvucong.gdt.gov.vn/tthc/homelogin/chi-tiet-tthc?maTTHC=1.008309
+- Circular 89 record: https://vanban.chinhphu.vn/?classid=1&docid=218974&orggroupid=4&pageid=27160
+- Decision 2551 record: https://congbao.chinhphu.vn/van-ban/quyet-dinh-so-2551-qd-btc-470485.htm
+
+### 8.4 P1.1 gate status
+
+- Decree 252: VERIFIED_PARTIAL (deadline rule and pages 21–23 inspected; full instrument not reviewed).
+- Decree 253: VERIFIED_PARTIAL (Article 51(1)–(4) cross-checked; full instrument not reviewed).
+- Circular 89: VERIFIED_PARTIAL (metadata and official explanatory/application evidence; signed full text/appendices not reviewed).
+- Decision 2551: VERIFIED_PARTIAL (official Gazette metadata; no signed-text diff).
+- Annual forms 05/QTT and 05-1/05-2/05-3: form identities and transition mechanism verified; field-level schemas NOT_VERIFIED.
+- Quarterly form 05/KK and appendix 05-1/PBT-KK: Q4/2026 implementation evidence found; field schema partial only.
+- Rounding, XML schema and eTax field validation: OPEN.
+- Independent reviewer: INDEPENDENT_REVIEW_PENDING.
+
+**Gate decision remains P1.1_INCOMPLETE.** Full-text and schema criteria are not met. No P2 or engine coding is authorized.
