@@ -1,3 +1,9 @@
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE users FORCE ROW LEVEL SECURITY;
+CREATE POLICY user_identity_scope ON users
+  USING (google_sub = NULLIF(current_setting('app.google_sub', true), ''))
+  WITH CHECK (google_sub = NULLIF(current_setting('app.google_sub', true), ''));
+
 -- Enable PostgreSQL row-level security as a second isolation layer.
 -- API must set app.current_user_id after identity lookup and app.current_unit_id
 -- only after checking an active membership for that user.
