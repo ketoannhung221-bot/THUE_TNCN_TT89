@@ -17,7 +17,14 @@ Only .xlsx, maximum 10 MiB and 10,000 non-empty rows. Formula cells are rejected
 ## Identity and authorization
 Google ID token signature is verified against Google's JWKS, audience and issuer. Email must be verified. Users must be provisioned in the users table; unit membership is required for each unit-scoped endpoint. PostgreSQL RLS provides a second isolation layer. The Compose API connects as a non-owner, NOBYPASSRLS role with only required table grants. Roles: UNIT_ADMIN, ACCOUNTANT, REVIEWER, VIEWER. There is no self-registration or privilege escalation endpoint.
 
-## API endpoints\n- POST /v1/units/{unit_id}/imports/payments — stage Excel workbook.\n- POST /v1/units/{unit_id}/imports/{batch_id}/decision?decision=APPROVE|REJECT — maker-checker decision.\n- POST /v1/units/{unit_id}/reconciliation/payments — compare an external source workbook against approved ledger rows.\n- GET /v1/units/{unit_id}/payments/export.csv — CSV export.\n- GET /v1/units/{unit_id}/audit — audit records (UNIT_ADMIN or REVIEWER).\n\n## Audit
+## API endpoints
+- POST /v1/units/{unit_id}/imports/payments — stage Excel workbook.
+- POST /v1/units/{unit_id}/imports/{batch_id}/decision?decision=APPROVE|REJECT — maker-checker decision.
+- POST /v1/units/{unit_id}/reconciliation/payments — compare an external source workbook against approved ledger rows.
+- GET /v1/units/{unit_id}/payments/export.csv — CSV export.
+- GET /v1/units/{unit_id}/audit — audit records (UNIT_ADMIN or REVIEWER).
+
+## Audit
 Events are hash-chained per unit and protected against UPDATE/DELETE by a database trigger. Production must use a non-owner database role without UPDATE/DELETE/DDL grants on audit tables. Do not run the API as the migration owner or a BYPASSRLS role. Hash chaining is tamper-evident, not a substitute for external immutable backups.
 
 ## Security boundary
