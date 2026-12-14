@@ -42,3 +42,5 @@ jobs:
           path: comparison-output/
           if-no-files-found: warn
           retention-days: 90
+
+# P0 extraction pipeline revision: immutable source retention and uniform OCR.
