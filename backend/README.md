@@ -4,7 +4,7 @@ FastAPI and PostgreSQL workflow foundation. Includes Google ID-token verificatio
 
 ## Local start
 1. Copy .env.example to .env and set a Google OAuth Web Client ID.
-2. Set a non-default POSTGRES_PASSWORD in the environment.
+2. Set a non-default POSTGRES_PASSWORD for the local database administrator. The Compose file creates a restricted tncn_app role with a fixed local-only password; do not reuse this development setup for a shared or production deployment.
 3. Run docker compose up --build.
 4. Open http://localhost:8000/docs after an administrator provisions a unit, Google subject user and memberships.
 
@@ -15,7 +15,7 @@ payment_date, employee_internal_id, income_type, gross_income_vnd, withholding_t
 Only .xlsx, maximum 10 MiB and 10,000 non-empty rows. Formula cells are rejected. Amounts use Decimal and must be finite and non-negative. Import remains staged until a different REVIEWER or UNIT_ADMIN approves it. File bytes are not retained; SHA-256, file name and row provenance are recorded.
 
 ## Identity and authorization
-Google ID token signature is verified against Google's JWKS, audience and issuer. Email must be verified. Users must be provisioned in the users table; unit membership is required for each unit-scoped endpoint. Roles: UNIT_ADMIN, ACCOUNTANT, REVIEWER, VIEWER. There is no self-registration or privilege escalation endpoint.
+Google ID token signature is verified against Google's JWKS, audience and issuer. Email must be verified. Users must be provisioned in the users table; unit membership is required for each unit-scoped endpoint. PostgreSQL RLS provides a second isolation layer. The Compose API connects as a non-owner, NOBYPASSRLS role with only required table grants. Roles: UNIT_ADMIN, ACCOUNTANT, REVIEWER, VIEWER. There is no self-registration or privilege escalation endpoint.
 
 ## Audit
 Events are hash-chained per unit and protected against UPDATE/DELETE by a database trigger. Production must use a non-owner database role without UPDATE/DELETE/DDL grants on audit tables. Do not run the API as the migration owner or a BYPASSRLS role. Hash chaining is tamper-evident, not a substitute for external immutable backups.
