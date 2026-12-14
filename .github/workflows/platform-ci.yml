@@ -35,5 +35,15 @@ jobs:
           cache: pip
           cache-dependency-path: backend/pyproject.toml
       - run: pip install -e ".[test]"
+      - name: Apply PostgreSQL schema migration in CI
+        run: |
+          python - <<'PY'
+          import asyncio, asyncpg, pathlib
+          async def main():
+              conn = await asyncpg.connect("postgresql://tncn:ci-password@localhost:5432/tncn")
+              await conn.execute(pathlib.Path("migrations/001_init.sql").read_text())
+              await conn.close()
+          asyncio.run(main())
+          PY
       - run: ruff check app tests
       - run: pytest -q
