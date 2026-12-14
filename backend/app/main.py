@@ -39,7 +39,7 @@ async def me(principal: Principal=Depends(current_principal)):
     return {"id":str(principal.user.id),"email":principal.user.email,"display_name":principal.user.display_name}
 @app.get("/v1/units")
 async def list_units(principal: Principal=Depends(current_principal),db: AsyncSession=Depends(get_db)):
-    memberships=(await db.scalars(select(Membership).where(Membership.user_id==principal.user.id,Membership.active.is_(True)))).all()
+    memberships=(await db.scalars(select(Membership).join(Unit,Unit.id==Membership.unit_id).where(Membership.user_id==principal.user.id,Membership.active.is_(True),Unit.active.is_(True)))).all()
     return [{"unit_id":str(m.unit_id),"role":m.role.value} for m in memberships]
 
 @app.post("/v1/units/{unit_id}/imports/payments")
@@ -49,6 +49,8 @@ async def upload_payments(unit_id: str,request: Request,file: UploadFile=File(..
     if not file.filename or not file.filename.lower().endswith(".xlsx"): raise HTTPException(415,"Only .xlsx files are accepted")
     raw=await file.read(settings.max_upload_bytes+1)
     parsed,file_hash=parse_payment_workbook(raw)
+    prior=await db.scalar(select(ImportBatch).where(ImportBatch.unit_id==uuid.UUID(unit_id),ImportBatch.file_sha256==file_hash))
+    if prior is not None: raise HTTPException(409,"This exact workbook has already been imported for this unit")
     batch=ImportBatch(unit_id=uuid.UUID(unit_id),uploaded_by=principal.user.id,file_name=file.filename[:255],
         file_sha256=file_hash,file_size=len(raw),row_count=len(parsed),status=BatchStatus.PENDING_REVIEW)
     db.add(batch); await db.flush()
