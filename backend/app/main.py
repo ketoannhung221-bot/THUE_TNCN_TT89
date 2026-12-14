@@ -9,6 +9,7 @@ from .audit import write_audit
 from .config import settings
 from .db import get_db
 from .imports import parse_payment_workbook
+from .reconciliation import compare_payment_rows
 from .models import Approval, AuditEvent, BatchStatus, ImportBatch, ImportRow, Membership, Payment, Role, Unit
 from .security import Principal, current_principal
 
@@ -116,6 +117,26 @@ async def export_payments(unit_id: str,request: Request,principal: Principal=Dep
     await db.commit()
     return StreamingResponse(iter([output.getvalue()]),media_type="text/csv; charset=utf-8",
         headers={"Content-Disposition":"attachment; filename=payments-export.csv"})
+
+@app.post("/v1/units/{unit_id}/reconciliation/payments")
+async def reconcile_payments(unit_id: str,request: Request,file: UploadFile=File(...),
+    principal: Principal=Depends(current_principal),db: AsyncSession=Depends(get_db)):
+    await unit_access(unit_id,principal,db,{Role.UNIT_ADMIN,Role.ACCOUNTANT,Role.REVIEWER})
+    if not file.filename or not file.filename.lower().endswith(".xlsx"):
+        raise HTTPException(415,"Only .xlsx files are accepted")
+    raw=await file.read(settings.max_upload_bytes+1)
+    source_rows,source_hash=parse_payment_workbook(raw)
+    ledger_rows=(await db.scalars(select(Payment).where(Payment.unit_id==uuid.UUID(unit_id)))).all()
+    report=compare_payment_rows(source_rows,ledger_rows)
+    await write_audit(db,unit_id=uuid.UUID(unit_id),actor_id=principal.user.id,
+        action="PAYMENTS_RECONCILED",entity_type="PaymentReconciliation",entity_id=source_hash,
+        trace_id=request.state.trace_id,event_data={"source_sha256":source_hash,
+        "source_rows":len(source_rows),"ledger_rows":len(ledger_rows),
+        "matched":report["matched_count"],"amount_mismatches":report["amount_mismatch_count"],
+        "missing_in_database":report["missing_in_database_count"],
+        "missing_in_source":report["missing_in_source_count"]})
+    await db.commit()
+    return {"source_sha256":source_hash,"ledger_rows":len(ledger_rows),**report}
 
 @app.get("/v1/units/{unit_id}/audit")
 async def audit_log(unit_id: str,principal: Principal=Depends(current_principal),db: AsyncSession=Depends(get_db)):
