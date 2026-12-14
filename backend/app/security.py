@@ -4,7 +4,7 @@ import jwt
 from jwt import PyJWKClient
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from .config import settings
 from .db import get_db
@@ -29,4 +29,5 @@ async def current_principal(credentials: HTTPAuthorizationCredentials|None=Depen
         raise HTTPException(401,"Invalid Google identity token") from exc
     user=await db.scalar(select(User).where(User.google_sub==claims["sub"],User.active.is_(True)))
     if user is None: raise HTTPException(403,"User is not provisioned")
+    await db.execute(text("SELECT set_config('app.current_user_id', :user_id, true)"),{"user_id":str(user.id)})
     return Principal(user,claims["sub"])
