@@ -18,7 +18,7 @@ Only .xlsx, maximum 10 MiB and 10,000 non-empty rows. Formula cells are rejected
 Google ID token signature is verified against Google's JWKS, audience and issuer. Email must be verified. Users must be provisioned in the users table; unit membership is required for each unit-scoped endpoint. Roles: UNIT_ADMIN, ACCOUNTANT, REVIEWER, VIEWER. There is no self-registration or privilege escalation endpoint.
 
 ## Audit
-Events are hash-chained per unit and protected against UPDATE/DELETE by a database trigger. Production must use a non-owner database role without UPDATE/DELETE/DDL grants on audit tables. Hash chaining is tamper-evident, not a substitute for external immutable backups.
+Events are hash-chained per unit and protected against UPDATE/DELETE by a database trigger. Production must use a non-owner database role without UPDATE/DELETE/DDL grants on audit tables. Do not run the API as the migration owner or a BYPASSRLS role. Hash chaining is tamper-evident, not a substitute for external immutable backups.
 
 ## Security boundary
 HTTPS, managed secrets, OAuth consent configuration, rate limiting, backups, key rotation, retention and privacy review are required before production. Do not enter real personal data in the development deployment.
