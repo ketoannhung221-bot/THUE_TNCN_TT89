@@ -28,6 +28,7 @@ async def current_principal(credentials: HTTPAuthorizationCredentials|None=Depen
         if claims.get("email_verified") is not True: raise ValueError("email not verified")
     except Exception as exc:
         raise HTTPException(401,"Invalid Google identity token") from exc
+    await db.execute(text("SELECT set_config('app.google_sub', :google_sub, true)"),{"google_sub":claims["sub"]})
     user=await db.scalar(select(User).where(User.google_sub==claims["sub"],User.active.is_(True)))
     if user is None: raise HTTPException(403,"User is not provisioned")
     await db.execute(text("SELECT set_config('app.current_user_id', :user_id, true)"),{"user_id":str(user.id)})
