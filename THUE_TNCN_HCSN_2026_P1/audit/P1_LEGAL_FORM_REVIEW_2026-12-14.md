@@ -306,3 +306,34 @@ Official Gazette entry and signed files: https://congbao.chinhphu.vn/van-ban/quy
 5. Điều 70 NĐ253 cần ánh xạ vào kỳ khai 2026; không yêu cầu nộp lại hồ sơ tháng/quý đã khai trước ngày Nghị định hiệu lực trong phạm vi khoản 2, mà điều chỉnh ở quyết toán năm 2026.
 
 **Gate:** vẫn P1.1_INCOMPLETE. Bảng điều khoản có trạng thái VERIFIED_PARTIAL; chưa phải thẩm định pháp lý, chưa đóng BLK-004.
+
+
+---
+
+## 11. Rà soát ngoại lệ bổ sung NĐ252/NĐ253 và đối chiếu Công báo — 14/12/2026
+
+Bản ghi chi tiết: [DECREE_252_253_SUPPLEMENT_2026-12-14.md](DECREE_252_253_SUPPLEMENT_2026-12-14.md).
+
+### 11.1. NĐ252
+- Đã xem trực tiếp trang in 21–27 của PDF ký: Điều 10 khoản 1–10; Điều 11 khoản 1–13; Điều 12 khoản 1–10.
+- Điều 10 đã phân nhánh thời hạn khai từng lần, tháng, quý, năm, quyết toán tổ chức, quyết toán cá nhân, chấm dứt/tái cơ cấu, người nước ngoài xuất cảnh, dầu khí, bất động sản và hải quan. Không gom các hạn 10 ngày/45 ngày/35 ngày thành hạn chung.
+- Điều 11 đã đọc các nhóm trường hợp không phải nộp hồ sơ. Đặc biệt: khoản 6 có ngoại lệ ở kỳ cuối năm và khi có sự kiện tổ chức; khoản 7 là trường hợp không phát sinh trả thu nhập tiền lương/tiền công. Hai trạng thái này không đồng nhất.
+- Điều 12 đã đọc các nhánh khai bổ sung liên quan điều tra, thanh tra/kiểm tra, kết luận/quyết định, sai sót tăng/giảm nghĩa vụ, thuế GTGT chuyển kỳ và giới hạn 05 năm trong trường hợp được nêu. Không xây dựng một luồng khai bổ sung chung.
+
+### 11.2. NĐ253
+- Đã xem trực tiếp thêm các trang in 31–39, 55–57 và 58 (trang ký cuối); nội dung bao gồm Điều 47–51, Điều 66–70. Các trang in 35–37 cho thấy Điều 50 có ngoại lệ theo ngưỡng 05 triệu đồng/lần, yêu cầu khấu trừ theo yêu cầu đối với khoản dưới ngưỡng, cam kết không khấu trừ theo điều kiện và quy tắc riêng với hợp đồng từ 03 tháng; có các nhánh ESOP/bảo hiểm riêng.
+- Điều 47–49 được bổ sung các điều kiện về nhóm người phụ thuộc, đăng ký, không trùng người phụ thuộc, hồ sơ và điều kiện giảm trừ y tế/giáo dục/từ thiện.
+- Điều 51 có ngoại lệ quyết toán và điều kiện ủy quyền; trường hợp yêu cầu giảm thuế theo Điều 40 hoặc giảm trừ theo Điều 49 thuộc nhánh tự quyết toán theo khoản 3.
+- Điều 67(4) có danh mục ngoại lệ không khấu trừ/khai thay/nộp thay, nhưng ảnh trang in 55–56 chưa thu được đầy đủ để bóc từng điểm. Chưa thể xác nhận toàn bộ ngoại lệ Điều 67.
+- Điều 68 về hoàn thuế; Điều 69 về hiệu lực; Điều 70(1)–(2) về người phụ thuộc các kỳ trước và chuyển tiếp tiền lương/tiền công năm 2026 đã được xem trực tiếp.
+
+### 11.3. Đối chiếu bản ký Công báo
+- Công báo số 401 liệt kê NĐ252; Công báo số 402 liệt kê NĐ253. Metadata khớp số hiệu, trích yếu, ngày ban hành 30/06/2026 và hiệu lực 01/07/2026 với hồ sơ trên Cổng TTĐT Chính phủ.
+- Đã mở PDF ký trên máy chủ Chính phủ và xem trực tiếp các trang nêu trên. Chưa đọc/so sánh được nội dung tệp PDF/DOCX tải từ Công báo; vì vậy không kết luận hai bản đồng nhất về nội dung, dấu/ký, số trang hoặc phụ lục.
+- BLK-015 được mở riêng để chặn việc nâng trạng thái pháp lý khi chưa có đối chiếu văn bản theo từng trang.
+
+### 11.4. Gate
+- Step 1: IN PROGRESS — không hoàn tất. Điều 67(4), toàn văn các điều còn lại và đối chiếu nội dung bản Công báo vẫn mở.
+- Step 2 TT89/QĐ2551: NOT STARTED trong đợt này; không chuyển bước.
+- P2, Tax Engine, XML, eTax: NOT AUTHORIZED.
+- P1.1: INCOMPLETE; không đóng gate; independent legal/operational review vẫn pending.
