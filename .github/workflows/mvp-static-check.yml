@@ -29,3 +29,13 @@ jobs:
         run: node -e "JSON.parse(require('fs').readFileSync('apps-script/appsscript.json','utf8')); console.log('manifest ok')"
       - name: Confirm tax engine remains blocked
         run: grep -q 'NOT production' product/README-MVP.md
+      - name: Package MVP source bundle
+        run: |
+          mkdir -p dist
+          zip -r dist/tncn-hcsn-mvp-0.1.0.zip apps-script product sites
+      - name: Upload MVP package
+        uses: actions/upload-artifact@v4
+        with:
+          name: tncn-hcsn-mvp-0.1.0
+          path: dist/tncn-hcsn-mvp-0.1.0.zip
+          retention-days: 30
