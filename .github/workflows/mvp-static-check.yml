@@ -1,0 +1,29 @@
+name: MVP static checks
+on:
+  push:
+    branches: [work/commercial-mvp-2026-12-14]
+  workflow_dispatch:
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check required files
+        run: |
+          test -s apps-script/Code.gs
+          test -s apps-script/Index.html
+          test -s apps-script/Styles.html
+          test -s apps-script/Scripts.html
+          test -s apps-script/appsscript.json
+          grep -q 'function doGet' apps-script/Code.gs
+          grep -q 'data-view="overview"' apps-script/Index.html
+          grep -q 'function exportCsv' apps-script/Scripts.html
+          grep -q 'localStorage' apps-script/Scripts.html
+          ! grep -R -E 'AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}' apps-script product sites
+      - name: Validate Apps Script manifest
+        run: node -e "JSON.parse(require('fs').readFileSync('apps-script/appsscript.json','utf8')); console.log('manifest ok')"
+      - name: Confirm tax engine remains blocked
+        run: grep -q 'NOT production' product/README-MVP.md
