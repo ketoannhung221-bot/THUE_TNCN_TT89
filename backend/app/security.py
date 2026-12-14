@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from .config import settings
 from .db import get_db
-from .models import Membership, User
+from .models import User
 bearer=HTTPBearer(auto_error=False)
 @lru_cache(maxsize=2)
 def jwks_client(uri: str): return PyJWKClient(uri,cache_jwk_set=True, lifespan=300)
