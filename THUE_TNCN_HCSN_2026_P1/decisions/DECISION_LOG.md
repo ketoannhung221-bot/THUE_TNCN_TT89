@@ -21,3 +21,6 @@
 
 
 | DEC-014 | 2026-12-14 | Bóc tách Điều 56(1)–(6), Điều 57(1)–(7) NĐ253 và ánh xạ viện dẫn tại Điều 67(4)(b),(c); tiếp tục giữ P1 mở | ACTIVE | Đã xem trực tiếp trang in 44–48 của PDF ký Chính phủ; lưu ma trận trường hợp và dữ liệu cần phân loại. Chưa đối chiếu PDF/DOCX Công báo và chưa rà soát toàn văn NĐ252/NĐ253; reviewer độc lập chưa thực hiện |
+
+
+| DEC-014 | 2026-12-14 | Ghi nhận đã truy cập/tải được PDF và DOCX Công báo chính thức của NĐ252 (Công báo 401) và NĐ253 (Công báo 402); bổ sung bóc tách các viện dẫn Điều 56(2),(3),(5) và Điều 57(5)(b),(d), 57(6)(c),(d),(đ) của NĐ253 | ACTIVE | Các tệp Công báo hiện đã truy cập được qua CDN chính thức; tuy nhiên chưa hoàn thành so sánh từng trang với PDF ký Chính phủ. Điều 56–57 được đọc trực tiếp trên PDF ký Chính phủ trang in 43–48. BLK-015 tiếp tục OPEN; toàn văn hai Nghị định và thẩm định độc lập còn thiếu. |
