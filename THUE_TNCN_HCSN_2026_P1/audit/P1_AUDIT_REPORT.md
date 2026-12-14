@@ -1,0 +1,66 @@
+# P1 Audit Report — Legal Rule Registry & Tax Engine
+**Ngày kiểm tra:** 14/12/2026  
+**Repository:** https://github.com/ketoannhung221-bot/THUE_TNCN_TT89  
+**Nhánh làm việc:** `work/p1-legal-gate-2026-12-14`  
+**Base commit:** `29cd7b0e0ce300fa2219e2cde37b347e23e0c409`  
+**Reviewer độc lập:** NOT PERFORMED
+
+## 1. Kết luận điều hành
+P1 chưa đủ điều kiện đóng. Có thể lập bộ registry và đặc tả ở trạng thái có kiểm soát, nhưng chưa được chuyển sang lập trình Tax Engine. Lý do chính: chưa đối chiếu toàn văn và hiệu lực từng điều khoản của toàn bộ văn bản được yêu cầu; chưa khóa field schema của bộ mẫu quyết toán; chưa xác định chính xác chính sách làm tròn.
+
+## 2. Hiện trạng repository kế thừa
+- Nhánh mặc định `main`; repository có 2 commit được ghi nhận, mới nhất 09/12/2026.
+- `README.md` chỉ chứa tên dự án.
+- `SKILL.md` ghi v2.6.4, data_date 22/10/2026.
+- `version.json` cũng ghi v2.6.4 / 2026-10-22.
+- Các tệp tham chiếu tồn tại ở thư mục gốc: `van-ban-va-hieu-luc-2026.md`, `lich-han-nop-2026-2027.md`, `quyet-toan-thue.md`, `tong-quan-thue.md`, `vi-du-hoi-dap-mau.md`, `quy-trinh-tu-cap-nhat-luat.md`, `changelog.md`.
+- `AGENTS.md` đang mô tả đường dẫn `references/` và `scripts/kiem-tra-cap-nhat.sh`, nhưng các đường dẫn này không tồn tại ở vị trí được khai báo trên `main`.
+- Không tìm thấy `pyproject.toml`, `requirements.txt`, mã nguồn engine, hoặc dấu vết RC 0.2.0/P1 artifacts trong các truy vấn GitHub đã thực hiện. Không kết luận rằng chúng không tồn tại ở mọi nhánh; chỉ xác nhận chưa tìm thấy trên main qua kiểm tra này.
+
+## 3. Kết quả pháp lý sơ bộ
+| Văn bản | Kết quả metadata | Phạm vi sơ bộ | Trạng thái |
+|---|---|---|---|
+| Luật 109/2025/QH15 | 10/12/2025; hiệu lực 01/07/2026 | Luật TNCN; nguồn gốc biểu thuế và giảm trừ | VERIFIED_PARTIAL |
+| Luật 09/2026/QH16 | 24/04/2026; hiệu lực cùng ngày | Sửa một số luật thuế; phải đọc chính xác điều khoản sửa Luật TNCN | VERIFIED_PARTIAL |
+| “Luật 33/2026/QH16” | Công báo ghi là Nghị quyết 33/2026/QH16, 03/08/2026 | Bổ nhiệm Bộ trưởng Bộ Nội vụ; không phải căn cứ TNCN theo tên và trích yếu công bố | CONFLICT / IDENTIFIER_MISMATCH |
+| NĐ 253/2026/NĐ-CP | 30/06/2026; hiệu lực 01/07/2026 | Hướng dẫn Luật TNCN | VERIFIED_PARTIAL |
+| NĐ 252/2026/NĐ-CP | 30/06/2026; hiệu lực 01/07/2026 | Quản lý thuế, thủ tục và thời hạn | VERIFIED_PARTIAL |
+| TT 87/2026/TT-BTC | 30/06/2026; hiệu lực 01/07/2026 | Hướng dẫn Luật TNCN/NĐ253 | VERIFIED_PARTIAL |
+| TT 89/2026/TT-BTC | 30/06/2026; hiệu lực 01/07/2026 | Quản lý thuế, biểu mẫu | VERIFIED_PARTIAL |
+| QĐ 2551/QĐ-BTC | 15/09/2026; hiệu lực cùng ngày | Đính chính TT89; phạm vi điều chỉnh cần đối chiếu văn bản đính chính gốc | VERIFIED_PARTIAL |
+| NĐ 398/2026/NĐ-CP | 29/10/2026; hiệu lực cùng ngày | Hướng dẫn NQ43 về giảm thuế; cần tách phần thu nhập kinh doanh khỏi tiền lương | VERIFIED_PARTIAL |
+| NĐ 399/2026/NĐ-CP | 02/11/2026; hiệu lực 01/01/2027 | Lương tối thiểu cho người lao động theo HĐLĐ; tham số lao động/BHTN năm 2027, không phải biểu thuế TNCN | VERIFIED_PARTIAL |
+
+**Giới hạn:** VERIFIED_PARTIAL chỉ xác nhận metadata và một phần thông tin từ trang chính thức/nguồn đã nêu; không đồng nghĩa đã đọc toàn văn.
+
+## 4. Biểu mẫu
+Cổng Dịch vụ công Thuế liệt kê:
+- 05/QTT-TNCN.
+- 05-1/BK-QTT-TNCN.
+- 05-2/BK-QTT-TNCN.
+- 05-3/BK-QTT-TNCN.
+
+Cổng ghi cơ chế chuyển tiếp: từ 01/07/2026 đến thời điểm triển khai theo khoản 2 Điều 99 TT89, dùng biểu mẫu TT80/2021. Cục Thuế thông báo HTKK 5.8.6 đáp ứng TT89 đối với 05/QTT từ 28/11/2026. Vì vậy, mốc triển khai thực tế có dấu hiệu đã phát sinh; cần lưu bản thông báo và tải bộ cài/biểu mẫu chính thức để khóa version và field schema. Chưa xác minh từng chỉ tiêu.
+
+05/KK-TNCN: chưa xác minh bản mẫu, chỉ tiêu và phụ lục liên quan trong lượt này.
+
+## 5. Tách kỳ 2026/2027
+- Năm 2026: bộ quy tắc tính thuế theo Luật109 và văn bản hướng dẫn, chỉ đưa vào engine sau khi xác nhận điều khoản áp dụng theo kỳ tính thuế.
+- Năm 2027: phải tạo ruleset riêng; rà soát NĐ399 có hiệu lực 01/01/2027 và văn bản thay đổi giảm trừ, bảo hiểm, biểu mẫu nếu có.
+- NĐ398 liên quan NQ43 về giảm thuế; không mặc định áp dụng cho tiền lương. Phải kiểm tra đối tượng và thu nhập được giảm trước khi thiết kế logic.
+- Không đưa NĐ399 vào công thức PIT trực tiếp; chỉ xem xét tham số tiền lương tối thiểu/BHTN nếu thuộc nghiệp vụ.
+
+## 6. Rủi ro P1
+1. Chưa đọc toàn văn tất cả văn bản gốc trong danh sách.
+2. Số hiệu “Luật 33/2026/QH16” không khớp loại văn bản công bố.
+3. Form field schema chưa đối chiếu trực tiếp phụ lục TT89 và bản triển khai HTKK.
+4. Chưa khóa chính sách làm tròn theo văn bản/định dạng kê khai.
+5. Chưa kiểm tra dữ liệu thực tế từ đơn vị HCSN; không được dùng dữ liệu cá nhân thật ở P1.
+6. Chưa có reviewer độc lập.
+
+## 7. Quyết định cổng
+**P1 = BLOCKED / IN PROGRESS.**  
+Không chuyển P2, không viết mã engine, không xuất XML/eTax, không gọi đây là hệ thống hoàn chỉnh.
+
+## 8. Hạn liên quan
+Lịch dự án hiện ghi hạn quyết toán năm 2026 của tổ chức trả thu nhập là 31/03/2027. Mốc này cần đối chiếu toàn văn NĐ252 Điều 10 trước khi đưa thành deadline production. Tại ngày 14/12/2026, đây là hạn sắp tới theo lịch dự án.
