@@ -20,7 +20,7 @@ P1 chưa đủ điều kiện đóng. Có thể lập bộ registry và đặc t
 ## 3. Kết quả pháp lý sơ bộ
 | Văn bản | Kết quả metadata | Phạm vi sơ bộ | Trạng thái |
 |---|---|---|---|
-| Luật 109/2025/QH15 | 10/12/2025; hiệu lực 01/07/2026 | Luật TNCN; nguồn gốc biểu thuế và giảm trừ | VERIFIED_PARTIAL |
+| Luật 109/2025/QH15 | 10/12/2025; hiệu lực 01/07/2026 | Đã đọc 15 trang toàn văn từ bản Chính phủ lưu trữ; Điều 8-11, 29 đã map sơ bộ; chờ so sánh bản ký Công báo | VERIFIED_PARTIAL |
 | Luật 09/2026/QH16 | 24/04/2026; hiệu lực cùng ngày | Sửa một số luật thuế; phải đọc chính xác điều khoản sửa Luật TNCN | VERIFIED_PARTIAL |
 | “Luật 33/2026/QH16” | Công báo ghi là Nghị quyết 33/2026/QH16, 03/08/2026 | Bổ nhiệm Bộ trưởng Bộ Nội vụ; không phải căn cứ TNCN theo tên và trích yếu công bố | CONFLICT / IDENTIFIER_MISMATCH |
 | NĐ 253/2026/NĐ-CP | 30/06/2026; hiệu lực 01/07/2026 | Hướng dẫn Luật TNCN | VERIFIED_PARTIAL |
@@ -68,3 +68,9 @@ Hạn quyết toán năm 2026 của tổ chức trả thu nhập **đã được
 - Luật 09/2026/QH16 đã được xem đủ 02 trang: Điều 1 sửa quy định về ngưỡng doanh thu thu nhập kinh doanh; không phải sửa biểu thuế lương, tiền công.
 - TT89: nguồn giải thích chính thức xác nhận bỏ kỳ khai tháng đối với 05/KK-TNCN; thông báo GDT xác nhận HTKK 5.8.6 hỗ trợ 05/QTT-TNCN từ 28/11/2026. Chưa xác nhận schema của các phụ lục 05-1/05-2/05-3 hoặc schema 05/KK.
 - Chi tiết bằng chứng, giới hạn và việc còn thiếu tại `audit/P1_LEGAL_FORM_REVIEW_2026-12-14.md`.
+
+
+### Cập nhật đọc toàn văn Luật 109 và TT87
+- Luật 109: đã đọc đủ 15 trang bản toàn văn do máy chủ Chính phủ lưu trữ; đã map các Điều 3, 8, 9, 10, 11, 29 cho phạm vi tiền lương, tiền công. Do bản đọc được nằm trong thư mục `duthaovbpl`, vẫn phải so sánh với bản ký tại Công báo trước khi đóng BLK-001.
+- TT87: đã đọc đủ 06 trang bản ký; đã map Điều 3 về ngưỡng thu nhập người phụ thuộc, Điều 4 về hồ sơ chứng minh và lưu trữ, Điều 6 về hiệu lực áp dụng kỳ tính thuế 2026.
+- Legal registry đã cập nhật biểu thuế 5 bậc, mức giảm trừ 15,5 triệu/6,2 triệu và ngưỡng thu nhập người phụ thuộc 3 triệu/tháng ở trạng thái chưa được phê duyệt production.
