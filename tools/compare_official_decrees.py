@@ -75,7 +75,6 @@ def extract_docx(path):
     ordered.append({"kind":"table","rows":rows})
  out={"source_file":path.name,"source_sha256":sha256(path),"normalized_copy":normalized.name,"blocks":blocks,"body_order":ordered}
  (DOCX/(path.stem+"_extracted.json")).write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding="utf-8")
- flat=[b["text"] if b["kind"]=="paragraph" else " | ".join(row) for b in ordered for row in ([b.get("rows",[])] if b["kind"]=="table" else [None])]
  flat2=[]
  for b in ordered:
   if b["kind"]=="paragraph": flat2.append(b["text"])
