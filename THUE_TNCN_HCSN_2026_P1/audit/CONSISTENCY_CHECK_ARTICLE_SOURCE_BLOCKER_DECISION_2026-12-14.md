@@ -34,7 +34,7 @@ Giải thích:
 
 ## 4. Sai khác/điểm cần giữ mở
 
-- Tệp PDF/DOCX Công báo của cả hai nghị định hiện truy cập được qua CDN chính thức. Tuy nhiên, thử nghiệm đối chiếu NĐ252 cho kết quả 0/133 trang được so sánh do công cụ đọc PDF lỗi; NĐ253 đang chờ kết quả phiên đối chiếu riêng. Không được ghi nhận “đồng nhất” hoặc đóng BLK-015.
+- Tệp PDF/DOCX Công báo của cả hai nghị định hiện truy cập được qua CDN chính thức. Thử nghiệm đối chiếu NĐ252: 0/133 trang được so sánh do công cụ đọc PDF lỗi. Thử nghiệm NĐ253: chỉ đọc được trang đầu PDF Công báo, không đọc được PDF ký Chính phủ trong phiên so sánh; 0/61 trang được so sánh. Không được ghi nhận “đồng nhất” hoặc đóng BLK-015.
 - Nguồn SRC-031/032 đã được cập nhật lại để không còn mô tả lỗi thời rằng không truy cập được tệp Công báo; SRC-033–036 lưu URL chính thức từng định dạng.
 - Bảng Article Coverage là bảng kiểm soát độ bao phủ, không thay thế việc đọc từng điều. 111 điều OPEN cần được xử lý theo thứ tự ưu tiên và có nguồn/trang cụ thể.
 - Các trạng thái VERIFIED_PARTIAL cần được reviewer kiểm tra lại, không coi là phê duyệt pháp lý.
