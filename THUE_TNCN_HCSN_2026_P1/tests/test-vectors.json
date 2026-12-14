@@ -1,0 +1,27 @@
+{
+  "suite": "PIT annual progressive schedule — draft arithmetic only",
+  "tax_year": 2026,
+  "status": "DRAFT_NOT_APPROVED",
+  "source_basis": ["SRC-001"],
+  "assumption": "Candidate annual brackets transcribed from current project SKILL.md summary; full-text article verification and legal approval pending.",
+  "rounding": "No quantization applied in expected values; production rounding policy pending.",
+  "tests": [
+    {"id":"TV-001","taxable_income_vnd":"0","expected_tax_vnd":"0","formula":"0","status":"DRAFT_NOT_APPROVED"},
+    {"id":"TV-002","taxable_income_vnd":"119999999","expected_tax_vnd":"5999999.95","formula":"119999999 * 0.05","status":"DRAFT_NOT_APPROVED"},
+    {"id":"TV-003","taxable_income_vnd":"120000000","expected_tax_vnd":"6000000","formula":"120000000 * 0.05","status":"DRAFT_NOT_APPROVED"},
+    {"id":"TV-004","taxable_income_vnd":"120000001","expected_tax_vnd":"6000000.10","formula":"6000000 + 1 * 0.10","status":"DRAFT_NOT_APPROVED"},
+    {"id":"TV-005","taxable_income_vnd":"360000000","expected_tax_vnd":"30000000","formula":"6000000 + 240000000 * 0.10","status":"DRAFT_NOT_APPROVED"},
+    {"id":"TV-006","taxable_income_vnd":"720000000","expected_tax_vnd":"102000000","formula":"6000000 + 24000000 + 360000000 * 0.20","status":"DRAFT_NOT_APPROVED"},
+    {"id":"TV-007","taxable_income_vnd":"1200000000","expected_tax_vnd":"246000000","formula":"6000000 + 24000000 + 72000000 + 480000000 * 0.30","status":"DRAFT_NOT_APPROVED"},
+    {"id":"TV-008","taxable_income_vnd":"1200000001","expected_tax_vnd":"246000000.35","formula":"246000000 + 1 * 0.35","status":"DRAFT_NOT_APPROVED"}
+  ],
+  "non_arithmetic_cases": [
+    {"id":"TV-009","case":"two income sources","expected":"BLOCK unless source aggregation rule is approved","status":"PENDING"},
+    {"id":"TV-010","case":"dependent changed during year","expected":"BLOCK until eligible-month and registration rules mapped","status":"PENDING"},
+    {"id":"TV-011","case":"payment date crosses tax year","expected":"BLOCK until event-date rule resolved","status":"PENDING"},
+    {"id":"TV-012","case":"unknown residency","expected":"BLOCK: RESIDENCY_UNRESOLVED","status":"PENDING"},
+    {"id":"TV-013","case":"duplicate payment record","expected":"BLOCK: DUPLICATE_SOURCE_TRANSACTION","status":"PENDING"},
+    {"id":"TV-014","case":"withholding mismatch","expected":"RECONCILIATION_EXCEPTION; do not silently adjust","status":"PENDING"},
+    {"id":"TV-015","case":"rule effective-date conflict","expected":"BLOCK: RULE_AMBIGUOUS","status":"PENDING"}
+  ]
+}
