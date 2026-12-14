@@ -26,3 +26,22 @@ The official GDT notice dated 16/09/2026 says Decision 2551 corrects clause 5 Ar
 
 ## Prohibited assumption
 Do not map columns based on form titles or prior-year templates. Obtain official TT89 appendix files and current HTKK/eTax schemas first.
+
+
+## Additional quarterly filing evidence — 05/KK-TNCN
+
+Official HTKK user guidance published by a provincial Tax Department identifies **05/KK-TNCN under TT89/2026/TT-BTC as effective from Q4/2026** and displays appendix **05-1/PBT-KK-TNCN** in the filing workflow. The guide exposes some main-return indicators (including [14]–[28]) and units, but the extracted content is incomplete; no field-level schema is approved from this evidence alone.
+
+Official Tax Service Portal procedure 2.002235 lists:
+- 05/KK-TNCN under TT89/2026/TT-BTC;
+- 05-1/PBT-KK-TNCN under Appendix I;
+- transitional use of TT80/2021 forms until the implementation timeline under Article 99(2) TT89.
+
+This is evidence of form identity, scope and transition. It does not establish the complete field list, data types, lengths, required/conditional flags, formulas, XML schema or validation rules.
+
+| Form | Evidence now available | Schema status |
+|---|---|---|
+| 05/KK-TNCN | Official HTKK manual and TTHC 2.002235; Q4/2026 effectiveness stated in manual | PARTIAL_UI_GUIDE_ONLY |
+| 05-1/PBT-KK-TNCN | Official TTHC listing and HTKK workflow | NOT_MAPPED |
+
+Annual forms 05/QTT-TNCN and 05-1/05-2/05-3/BK-QTT-TNCN remain identity-confirmed only. No annual field schema has been promoted.
