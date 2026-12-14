@@ -151,7 +151,7 @@
       "point": "a",
       "tax_year_from": 2026,
       "tax_year_to": 2026,
-      "effective_from": "2027-03-31",
+      "effective_from": "2026-07-01",
       "effective_to": null,
       "event_date_basis": "calendar_year_finalization_period_end_2026-12-31",
       "subject_scope": "organization_or_individual_paying_income",
@@ -166,7 +166,7 @@
       "rounding_policy": "NOT_APPLICABLE",
       "evidence_status": "VERIFIED_FROM_SIGNED_DECREE_ARTICLE_10_5_A_AND_DECREE_253_ARTICLE_51_1",
       "approval_status": "DRAFT_NOT_APPROVED",
-      "notes": "Organization deadline confirmed as 31/03/2027. Do not substitute the fourth-month deadline for individuals directly finalizing salary/wage PIT. This deadline confirmation does not approve the full tax ruleset or production."
+      "notes": "Organization deadline confirmed as 31/03/2027. Do not substitute the fourth-month deadline for individuals directly finalizing salary/wage PIT. This deadline confirmation does not approve the full tax ruleset or production. The effective_from field records the Decree's legal effective date (01/07/2026), not the filing deadline date; the filing deadline remains 31/03/2027 in parameters.filing_deadline."
     },
     {
       "rule_id": "PIT-DEP-INCOME-THRESHOLD-2026-001",
