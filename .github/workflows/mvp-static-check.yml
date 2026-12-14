@@ -18,6 +18,7 @@ jobs:
           test -s apps-script/Styles.html
           test -s apps-script/Scripts.html
           test -s apps-script/appsscript.json
+          test -s preview/index.html
           grep -q 'function doGet' apps-script/Code.gs
           grep -q 'data-view="overview"' apps-script/Index.html
           grep -q 'function exportCsv' apps-script/Scripts.html
@@ -32,7 +33,7 @@ jobs:
       - name: Package MVP source bundle
         run: |
           mkdir -p dist
-          zip -r dist/tncn-hcsn-mvp-0.1.0.zip apps-script product sites
+          zip -r dist/tncn-hcsn-mvp-0.1.0.zip apps-script product sites preview
       - name: Upload MVP package
         uses: actions/upload-artifact@v4
         with:
