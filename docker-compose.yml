@@ -15,7 +15,7 @@ services:
   api:
     build: ./backend
     environment:
-      DATABASE_URL: postgresql+asyncpg://tncn:${POSTGRES_PASSWORD:-local-dev-only}@db:5432/tncn
+      DATABASE_URL: postgresql+asyncpg://tncn_app:local-app-dev-only@db:5432/tncn
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       APP_ENV: ${APP_ENV:-development}
     ports: ["8000:8000"]
