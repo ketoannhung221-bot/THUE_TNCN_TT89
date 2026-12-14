@@ -33,6 +33,7 @@ jobs:
           OCR_DPI: "180"
           TESSERACT_LANG: "vie+eng"
           TESSERACT_PSM: "6"
+          OCR_WORKERS: "3"
         run: python tools/compare_official_decrees.py
       - name: Upload P0 extraction evidence
         if: always()
