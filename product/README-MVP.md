@@ -17,6 +17,9 @@ Version 0.1.0. Status: interactive UI prototype; NOT production and NOT legal ap
 - No tax calculation, exemption determination, official field mapping, XML generation or eTax submission.
 - Do not enter real taxpayer data or use this build to prepare or submit declarations.
 
+## Standalone browser preview
+Open `preview/index.html` directly in a browser. This is a local demo with browser-only storage; it is not hosted and must not receive real personal data.
+
 ## Apps Script Web App deployment
 1. Create a standalone Apps Script project in the authorized Google account.
 2. Set its Script ID in a local .clasp.json (never commit tokens or credentials).
