@@ -2,6 +2,7 @@
 """Reproducible extraction of official Gazette and Government-signed decrees."""
 from __future__ import annotations
 import csv, hashlib, json, os, subprocess, zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from datetime import datetime, timezone
 import requests
@@ -82,26 +83,32 @@ def extract_docx(path):
  (DOCX/(path.stem+"_extracted.txt")).write_text("\n".join(flat2),encoding="utf-8")
  return {"paragraphs":sum(b["kind"]=="paragraph" for b in blocks),"table_rows":sum(b["kind"]=="table_row" for b in blocks),"footnotes":sum(b["kind"]=="footnote" for b in blocks),"endnotes":sum(b["kind"]=="endnote" for b in blocks),"body_blocks":len(ordered),"text_chars":sum(map(len,flat2))}
 def extract_pdf(path,label):
- reader=PdfReader(str(path),strict=False); pages=[]
+ reader=PdfReader(str(path),strict=False)
+ native_texts=[]
  for i,page in enumerate(reader.pages):
   native=page.extract_text(extraction_mode="layout") or ""
-  native_rel=f"native/{label}_page_{i+1:03d}.txt"
+  native_texts.append(native)
   (NATIVE/f"{label}_page_{i+1:03d}.txt").write_text(native,encoding="utf-8")
+ def ocr_one(i):
   prefix=OCR/f"{label}_page_{i+1:03d}"
   subprocess.run(["pdftoppm","-f",str(i+1),"-l",str(i+1),"-r",str(DPI),"-gray","-png","-singlefile",str(path),str(prefix)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
   img=Path(str(prefix)+".png")
   tsv=subprocess.run(["tesseract",str(img),"stdout","-l",LANG,"--psm",str(PSM),"tsv"],check=True,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE).stdout
-  words=[r for r in csv.DictReader(tsv.splitlines(),delimiter="\t") if r.get("level")=="5" and r.get("text","").strip()]
+  words=[r for r in csv.DictReader(tsv.splitlines(),delimiter="\\t") if r.get("level")=="5" and r.get("text","").strip()]
   conf=[]
   for w in words:
    try:
-    c=float(w["conf"])
-    if c>=0: conf.append(c)
+    value=float(w["conf"])
+    if value>=0: conf.append(value)
    except (ValueError,KeyError): pass
-  text=" ".join(w["text"] for w in words); ocr_rel=f"ocr/{label}_page_{i+1:03d}.txt"
+  text=" ".join(w["text"] for w in words)
   (OCR/f"{label}_page_{i+1:03d}.txt").write_text(text,encoding="utf-8")
-  (OCR/f"{label}_page_{i+1:03d}.tsv").write_text(tsv,encoding="utf-8"); img.unlink(missing_ok=True)
-  pages.append({"page_index":i+1,"native_text_file":native_rel,"ocr_text_file":ocr_rel,"ocr_tsv_file":f"ocr/{label}_page_{i+1:03d}.tsv","native_chars":len(native),"ocr_chars":len(text),"ocr_word_count":len(words),"ocr_confidence_mean":round(sum(conf)/len(conf),2) if conf else None,"ocr_confidence_min":round(min(conf),2) if conf else None,"ocr_config":{"engine":"tesseract","languages":LANG,"psm":PSM,"dpi":DPI,"render":"pdftoppm grayscale"}})
+  (OCR/f"{label}_page_{i+1:03d}.tsv").write_text(tsv,encoding="utf-8")
+  img.unlink(missing_ok=True)
+  return {"page_index":i+1,"native_text_file":f"native/{label}_page_{i+1:03d}.txt","ocr_text_file":f"ocr/{label}_page_{i+1:03d}.txt","ocr_tsv_file":f"ocr/{label}_page_{i+1:03d}.tsv","native_chars":len(native_texts[i]),"ocr_chars":len(text),"ocr_word_count":len(words),"ocr_confidence_mean":round(sum(conf)/len(conf),2) if conf else None,"ocr_confidence_min":round(min(conf),2) if conf else None,"ocr_config":{"engine":"tesseract","languages":LANG,"psm":PSM,"dpi":DPI,"render":"pdftoppm grayscale"}}
+ workers=max(1,int(os.environ.get("OCR_WORKERS","3")))
+ with ThreadPoolExecutor(max_workers=workers) as pool:
+  pages=list(pool.map(ocr_one,range(len(reader.pages))))
  (EX/f"{label}_pages.json").write_text(json.dumps(pages,ensure_ascii=False,indent=2),encoding="utf-8")
  return len(pages),sum(p["ocr_confidence_mean"] is None or p["ocr_confidence_mean"]<75 for p in pages)
 def main():
