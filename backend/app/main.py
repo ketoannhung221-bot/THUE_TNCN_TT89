@@ -27,6 +27,7 @@ async def unit_access(unit_id: str,principal: Principal,db: AsyncSession,allowed
         Unit.active.is_(True),Membership.user_id==principal.user.id,Membership.active.is_(True)))
     if membership is None or (allowed is not None and membership.role not in allowed):
         raise HTTPException(403,"Unit access denied")
+    await db.execute(text("SELECT set_config('app.current_unit_id', :unit_id, true)"),{"unit_id":str(uid)})
     return membership
 
 @app.get("/health/live")
