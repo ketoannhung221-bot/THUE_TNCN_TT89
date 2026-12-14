@@ -10,3 +10,5 @@
 | DEC-007 | 2026-12-14 | Giữ hạn quyết toán năm 2026 của tổ chức tại 31/03/2027; phân biệt hạn cá nhân tại Điều 10(5)(c) NĐ252 | VERIFIED_PARTIAL | Đã kiểm tra trực tiếp trang 21–23 PDF ký NĐ252; toàn văn 133 trang vẫn mở |
 | DEC-008 | 2026-12-14 | Ghi nhận 05/KK-TNCN TT89 và PL 05-1/PBT-KK-TNCN có lộ trình HTKK từ Q4/2026 | VERIFIED_PARTIAL | Hướng dẫn HTKK và TTHC 2.002235 là bằng chứng về biểu mẫu/quy trình, chưa đủ field schema |
 | DEC-009 | 2026-12-14 | Không đóng P1.1 và không bắt đầu P2 | ACTIVE | Toàn văn NĐ252/NĐ253/TT89/QĐ2551 và schema các mẫu quyết toán chưa hoàn tất; independent review pending |
+
+| DEC-010 | 2026-12-14 | Ghi nhận trực tiếp các trang đã kiểm tra của bản ký NĐ252/NĐ253 và nội dung đính chính QĐ2551; không đóng gate | ACTIVE | NĐ252/NĐ253 chưa đọc toàn văn; TT89 và phụ lục chưa đối chiếu toàn bộ; QĐ2551 chỉ hoàn tất phần nội dung đính chính tại khoản 5 Điều 99 |
