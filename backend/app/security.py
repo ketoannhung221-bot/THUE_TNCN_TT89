@@ -1,3 +1,4 @@
+import asyncio
 from dataclasses import dataclass
 from functools import lru_cache
 import jwt
@@ -21,7 +22,7 @@ async def current_principal(credentials: HTTPAuthorizationCredentials|None=Depen
         raise HTTPException(401,"Google authentication is not configured")
     try:
         client=jwks_client("https://www.googleapis.com/oauth2/v3/certs")
-        key=client.get_signing_key_from_jwt(credentials.credentials)
+        key=await asyncio.to_thread(client.get_signing_key_from_jwt,credentials.credentials)
         claims=jwt.decode(credentials.credentials,key.key,algorithms=["RS256"],audience=settings.google_client_id,
             issuer=["https://accounts.google.com","accounts.google.com"],options={"require":["exp","iat","sub","email"]})
         if claims.get("email_verified") is not True: raise ValueError("email not verified")
