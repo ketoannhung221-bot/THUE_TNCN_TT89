@@ -1,4 +1,4 @@
-name: Official decree PDF extraction and comparison
+name: Official decree extraction — staged P0
 on:
   push:
     branches:
@@ -11,9 +11,9 @@ permissions:
   contents: read
   actions: read
 jobs:
-  extract-and-compare:
+  p0-extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Install PDF and OCR utilities
@@ -21,14 +21,24 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-vie
       - name: Install Python libraries
-        run: python -m pip install --upgrade requests pypdf python-docx
-      - name: Download, extract and compare official documents
+        run: python -m pip install --upgrade requests pypdf python-docx lxml
+      - name: Record toolchain
+        run: |
+          python --version
+          pip freeze
+          tesseract --version
+          pdftoppm -v
+      - name: Extract immutable source copies, DOCX structure and OCR all PDF pages
+        env:
+          OCR_DPI: "180"
+          TESSERACT_LANG: "vie+eng"
+          TESSERACT_PSM: "6"
         run: python tools/compare_official_decrees.py
-      - name: Upload extraction and comparison evidence
+      - name: Upload P0 extraction evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: official-decree-comparison
+          name: official-decree-p0-${{ github.run_id }}
           path: comparison-output/
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 90
