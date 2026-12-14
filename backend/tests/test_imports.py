@@ -24,10 +24,13 @@ def test_rejects_formula_cells():
         parse_payment_workbook(make_book(row=[date(2026,10,1),"EMP-001","Salary","=1+1",0,"PAY-001"]))
     assert exc.value.status_code==422
 
-def test_rejects_duplicate_rows():
-    with pytest.raises(HTTPException) as exc:
-        parse_payment_workbook(make_book(row=[date(2026,10,1),"EMP-001","Salary",1000000,0,"PAY-001"]))
-    assert exc.value.status_code==422
+def test_identical_rows_keep_distinct_source_positions():
+    wb=Workbook(); ws=wb.active; ws.append(list(HEADERS))
+    row=[date(2026,10,1),"EMP-001","Salary",1000000,0,"PAY-001"]
+    ws.append(row); ws.append(row)
+    stream=BytesIO(); wb.save(stream)
+    rows,_=parse_payment_workbook(stream.getvalue())
+    assert len(rows)==2 and rows[0]["row_sha256"]!=rows[1]["row_sha256"]
 
 def test_rejects_negative_amounts():
     with pytest.raises(HTTPException) as exc:
