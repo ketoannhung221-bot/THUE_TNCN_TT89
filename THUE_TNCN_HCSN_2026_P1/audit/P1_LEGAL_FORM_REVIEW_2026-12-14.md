@@ -195,3 +195,81 @@ Official sources:
 - Independent reviewer: INDEPENDENT_REVIEW_PENDING.
 
 **Gate decision remains P1.1_INCOMPLETE.** Full-text and schema criteria are not met. No P2 or engine coding is authorized.
+
+
+---
+
+## 9. Incremental source inspection checkpoint — 14/12/2026
+
+This checkpoint records direct inspection of the signed Government PDFs and Official Gazette signed correction text in this continuation. It is not a complete legal mapping and does not close P1.1.
+
+### 9.1 Decree 252/2026/NĐ-CP — signed PDF inspection
+
+The signed 133-page PDF was opened from the Government datafiles host. Directly inspected:
+- Printed pages 1–10 (PDF pages 0–9): title/signature and opening provisions, scope and definitions; pages 7–10 include the electronic tax administration definitions, tax deadline computation rule, and beginning of taxpayer-publication rules.
+- Printed pages 21–23 (PDF pages 20–22): Article 10 and Article 11.
+
+| Provision | Directly observed rule | Project implication | Evidence status |
+|---|---|---|---|
+| Article 10(1) | For tax declared per occurrence, generally within 10 days from the following day after the tax obligation arises, subject to the stated e-invoice exception | Not a salary payroll periodicity rule; preserve as general filing rule only where relevant | VERIFIED_PARTIAL |
+| Article 10(2) | Monthly declarations due by the 20th of the following month | Candidate monthly deadline rule; must be combined with TT89 transition/filing period rules before assigning 05/KK frequency | VERIFIED_PARTIAL |
+| Article 10(3) | Quarterly declarations due by the last day of the first month of the following quarter | Quarterly filing deadline rule | VERIFIED_PARTIAL |
+| Article 10(4) | Annual declarations due by the last day of the first month of the following calendar/fiscal year | General annual filing rule; distinguish from annual finalization return | VERIFIED_PARTIAL |
+| Article 10(5)(a) | Annual tax-finalization return due by the last day of the third month after the end of the finalization period | Organization annual 2026 finalization: 31/03/2027 | VERIFIED_PARTIAL |
+| Article 10(5)(b) | Specified cessation/restructuring cases: 45 days | Apply only to the events stated in the point | VERIFIED_PARTIAL |
+| Article 10(5)(c) | Individual directly finalizing salary/wage PIT: last day of the fourth month after the calendar year end; special first-year 12-month presence rule follows | Separate from organization deadline; do not apply to income payer's 05/QTT deadline | VERIFIED_PARTIAL |
+| Article 10(5)(d) | Foreign resident individual ending Vietnam employment contract before departure: 45 days | Separate case; verify conditions before use | VERIFIED_PARTIAL |
+| Article 10(6)–(10) | Additional specific filing/deadline rules continue on page 22 | Not mapped in full here | OPEN |
+| Article 11(1)–(8) | Cases not required to submit tax returns, including specified non-taxable/exempt situations, suspended business, no withholding in certain monthly/quarterly periods, and no salary/wage payment cases, with stated qualifications | No blanket exemption for every zero-payment period; test each statutory condition | VERIFIED_PARTIAL |
+
+**Limit:** this is a page-sample/targeted inspection, not a full 133-page review. Articles outside the pages listed, remaining clauses of Article 10, and all other potentially relevant provisions remain open.
+
+Official signed PDF: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/252-ndcp.signed.pdf
+
+### 9.2 Decree 253/2026/NĐ-CP — signed PDF inspection
+
+The signed 61-page PDF was opened from the Government datafiles host. Directly inspected printed pages 1, 3–6, 9–10 (some intervening PDF page screenshots were unavailable in this pass). The visible provisions include:
+- Article 1–2: scope and applicable subjects.
+- Article 4–5: tax residence/non-residence provisions (only part of Article 4 was visible in this sample).
+- Article 6: scope of taxable income for resident/non-resident individuals.
+- Article 7: business income categories.
+- Article 8: salary/wage income categories and some exclusions/benefits; visible text includes salary and wage, allowances/benefits, meal support over VND 1.2 million per person per month, employer-provided housing subject to a 15% cap as stated in the provision, and other benefits. The article is not yet fully transcribed because intervening pages were not successfully inspected.
+- Article 9–11: beginning of investment income, transfer of capital and real-estate transfer categories.
+- Article 51(1)–(4) remains cross-checked from the official Government publication recorded in SRC-016/SRC-023; the corresponding signed-PDF pages have not yet been directly inspected in this checkpoint.
+
+| Provision | Directly observed rule | Project implication | Evidence status |
+|---|---|---|---|
+| Article 4 | Residence test includes presence and regular-place-of-residence conditions; only partial text visible | Do not encode the complete residence decision tree from this partial capture | VERIFIED_PARTIAL |
+| Article 6(2) | Resident individual's taxable income includes income arising inside and outside Vietnam; non-resident scope is income arising in Vietnam | Scope control for residence classification | VERIFIED_PARTIAL |
+| Article 7(1)–(6) | Business income categories include goods/services, licensed independent professions, agency, brokerage, business cooperation and e-commerce/digital-platform activity | Do not mix business income into payroll schema | VERIFIED_PARTIAL |
+| Article 8(1)–(2) | Salary/wage includes salary, wages, remuneration and specified cash/non-cash benefits | Payroll classification starting point; exclusions/valuation require full article mapping | VERIFIED_PARTIAL |
+| Article 8(2)(g) | Meal/shift meals paid above VND 1.2 million per person per month are included in taxable salary; stated direct meal provision is treated separately | Payroll benefit rule candidate; verify all clauses and effective transition before implementation | VERIFIED_PARTIAL |
+| Article 8(2)(h) | Employer-provided housing, utilities and related services; where employer pays rent, taxable amount is determined by actual amount paid but capped at 15% of total taxable income at the unit, excluding housing/utilities | Candidate taxable-benefit computation; exact scope and exceptions need complete text | VERIFIED_PARTIAL |
+| Article 51(1)–(4) | Annual finalization responsibilities, authorization conditions and cases of mandatory self-finalization | Keep as secondary official-publication cross-check until matching signed pages are read | VERIFIED_PARTIAL |
+
+**Limit:** no claim that Decree 253 is fully reviewed. Articles 8, 47, 49, 50, 51, 69 and the relevant transition provisions require direct page-by-page confirmation from the signed copy. No payroll rule is promoted to production.
+
+Official signed PDF: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/253m-ndcp.signed.pdf
+
+### 9.3 Decision 2551/QĐ-BTC — signed correction text extracted
+
+The Official Gazette entry identifies Decision 2551/QĐ-BTC, issued and effective 15/09/2026. The signed PDF published in Official Gazette No. 524, pages 121–122, was text-extracted and inspected.
+
+| Location | Original text corrected | Corrected text | Direct impact |
+|---|---|---|---|
+| Article 1 of Decision 2551, correcting Clause 5 Article 99 TT89 | The old replacement list includes 01/XSBHĐC, 01/BK-XSBHĐC | The corrected list uses 01/XSBHDCMG-CNKD, 01/BK-XSBHDCMG, alongside 01/TKN-CNKD, 02/CNKD-TNCN-QTT, 01/TCKT, 01/BK-KTHTKD | Correction is confined to the list of forms replaced under Clause 5 Article 99; it does not name the salary/wage annual forms 05/QTT or 05-1/05-2/05-3/BK-QTT |
+| Article 2 | — | Correction forms an inseparable part of TT89 | Read TT89 Article 99(5) together with Decision 2551 |
+| Article 3 | — | Decision effective from signing date | Effective 15/09/2026 |
+| Article 4 | — | Responsibility for implementation | Administrative implementation clause |
+
+**Impact boundary:** the signed correction itself does not amend the salary/wage form identifiers listed above. This finding is limited to the text of Decision 2551; it does not replace the still-pending full TT89 article/appendix review.
+
+Official Gazette entry and signed files: https://congbao.chinhphu.vn/van-ban/quyet-dinh-so-2551-qd-btc-470485.htm
+
+### 9.4 Stage status after this checkpoint
+
+- Step 1 (full signed NĐ252/NĐ253 article-by-article map): IN PROGRESS — targeted pages inspected; not complete.
+- Step 2 (signed TT89 + QĐ2551 direct comparison): QĐ2551 correction text inspected; TT89 signed text and annexes not yet fully read; comparison INCOMPLETE.
+- Steps 3–5: NOT STARTED / BLOCKED by missing signed-form extraction and schemas.
+- Legal and business independent reviewer: not yet assigned; no approval recorded.
+- P1.1 remains INCOMPLETE. No engine implementation, XML generation, eTax submission or production use is approved.
