@@ -106,3 +106,38 @@ Nguồn PDF ký Chính phủ, trang in 44–48. Bản bóc chi tiết: `ARTICLE_
 **Đối chiếu Điều 67(4):** các trường hợp bị loại khỏi ngoại lệ tại điểm b gồm Điều 56(2), (3), (5); tại điểm c gồm Điều 57(5)(b), (d) và Điều 57(6)(c), (d), (đ). Các nhánh này đã được lập ma trận điều kiện và dữ liệu cần phân loại trong tài liệu bóc tách riêng. Không suy rộng các ngoại lệ vượt ngoài viện dẫn được ghi tại Điều 67(4).
 
 **Giới hạn:** đây là phần đọc bổ sung trên bản PDF ký Chính phủ; không phải xác nhận đối chiếu Công báo. Điều 56–57 và các điều khác của NĐ253 vẫn ở trạng thái VERIFIED_PARTIAL cho đến khi hoàn thành rà soát toàn văn và reviewer độc lập.
+
+
+## E. Bóc tách viện dẫn Điều 56 và Điều 57 NĐ253 phục vụ Điều 67(4)
+
+Nguồn đối chiếu: bản PDF ký Chính phủ tại https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/253m-ndcp.signed.pdf, trang in 43–48; đã xem trực tiếp ảnh trang in 43–48 ngày 14/12/2026. Bản Công báo số 402 có PDF/DOCX tải được từ CDN chính thức; việc so sánh từng trang giữa hai bản chưa hoàn tất.
+
+### E.1. Điều 56 — khấu trừ, khai thuế thay, nộp thuế thay đối với chuyển nhượng vốn, chứng khoán
+
+| Viện dẫn | Nội dung đọc được từ bản ký Chính phủ | Hệ quả đối với Điều 67(4)(b) | Trạng thái |
+|---|---|---|---|
+| Điều 56(1) | Cá nhân có thu nhập chuyển nhượng vốn theo Điều 53 tự kê khai, nộp thuế, trừ trường hợp thuộc khoản 5 Điều 56. | Quy tắc chung là cá nhân thực hiện; khoản 5 là ngoại lệ cụ thể. | VERIFIED_PARTIAL |
+| Điều 56(2) | Đối với thu nhập chuyển nhượng chứng khoán theo Điều 54, các tổ chức được quy định tại khoản 4 Điều 56 khấu trừ thuế và nộp số thuế đã khấu trừ theo thuế suất 0,1% trên giá chuyển nhượng. | Là một trong các ngoại lệ được Điều 67(4)(b) dẫn chiếu; phải kiểm tra đúng loại chứng khoán và đúng tổ chức khấu trừ. | VERIFIED_PARTIAL |
+| Điều 56(3) | Khi góp vốn bằng phần vốn góp/chứng khoán, tổ chức nhận vốn góp có trách nhiệm khai thuế thay, nộp thuế thay cho cá nhân đối với thu nhập chuyển nhượng khi cá nhân chuyển nhượng vốn, rút vốn, giải thể doanh nghiệp; nếu tổ chức đã giải thể/phá sản mà chưa thực hiện thì cá nhân tự khai, nộp. | Là ngoại lệ dẫn chiếu tại Điều 67(4)(b); cần xác định sự kiện chuyển nhượng/rút vốn/giải thể và tình trạng của tổ chức nhận vốn. | VERIFIED_PARTIAL |
+| Điều 56(4) | Xác định tổ chức khấu trừ/khai thay đối với chứng khoán giao dịch trên Sở GDCK và chứng khoán không giao dịch qua hệ thống Sở GDCK; trường hợp không thuộc các nhánh quy định thì cá nhân trực tiếp khai thuế. | Xác định chủ thể thực hiện nghĩa vụ, không được mặc định mọi tổ chức chi trả đều khấu trừ. | VERIFIED_PARTIAL |
+| Điều 56(5) | Cá nhân hoàn thành nghĩa vụ thuế đối với phần vốn đã chuyển nhượng trước khi làm thủ tục thay đổi danh sách thành viên góp vốn/danh sách cổ đông; nếu doanh nghiệp thực hiện thủ tục thay đổi khi cá nhân chưa hoàn thành nghĩa vụ thuế thì doanh nghiệp khai thuế thay, nộp thuế thay. | Là ngoại lệ dẫn chiếu tại Điều 67(4)(b); có điểm kiểm soát trước khi thay đổi danh sách thành viên/cổ đông. | VERIFIED_PARTIAL |
+| Điều 56(6) | Hồ sơ, thủ tục khấu trừ thuế, khai thuế thay, nộp thuế thay theo pháp luật quản lý thuế. | Không tự đặt biểu mẫu hoặc quy trình ngoài quy định quản lý thuế. | VERIFIED_PARTIAL |
+
+### E.2. Điều 57 — thuế TNCN đối với thu nhập từ chuyển nhượng bất động sản
+
+Lưu ý: Điều 57 là điều về xác định thuế TNCN đối với chuyển nhượng bất động sản, không phải điều có tiêu đề chung về khấu trừ/khai thay. Điều 67(4)(c) dẫn chiếu một số nhánh cụ thể của Điều 57 để loại trừ khỏi trường hợp không khấu trừ/khai thay.
+
+| Viện dẫn | Nội dung đọc được từ bản ký Chính phủ | Hệ quả đối với Điều 67(4)(c) | Trạng thái |
+|---|---|---|---|
+| Điều 57(5)(b) | Hợp đồng chuyển nhượng có thỏa thuận bên mua là người nộp thuế thay bên bán: thời điểm xác định thu nhập tính thuế là thời điểm làm thủ tục đăng ký quyền sử dụng/quyền sở hữu bất động sản. | Điều 67(4)(c) loại trừ nhánh này khỏi nhóm không thực hiện khấu trừ/khai thay; cần nhận diện điều khoản hợp đồng và bên mua nộp thay. | VERIFIED_PARTIAL |
+| Điều 57(5)(d) | Cá nhân góp vốn bằng bất động sản chưa phải khai, nộp thuế từ chuyển nhượng khi góp vốn; khi chuyển nhượng vốn, rút vốn, giải thể doanh nghiệp, tổ chức nhận vốn góp khai thuế thay, nộp thuế thay đối với thu nhập chuyển nhượng bất động sản tại thời điểm góp vốn; cá nhân thực hiện nghĩa vụ thuế đối với thu nhập chuyển nhượng vốn/đầu tư vốn theo quy định tương ứng. | Là ngoại lệ dẫn chiếu tại Điều 67(4)(c); phải tách thu nhập chuyển nhượng bất động sản tại thời điểm góp vốn khỏi thu nhập chuyển nhượng vốn/rút vốn về sau. | VERIFIED_PARTIAL |
+| Điều 57(6)(c) | Bất động sản được dùng bảo đảm nghĩa vụ tại tổ chức tín dụng/chi nhánh ngân hàng nước ngoài; khi đến hạn cá nhân không trả được nợ, tổ chức tín dụng xử lý tài sản bảo đảm và khai thuế thay, nộp thuế thay trước khi quyết toán các khoản nợ. | Điều 67(4)(c) loại trừ nhánh này khỏi trường hợp không khai thay/nộp thay; chủ thể xử lý tài sản phải thực hiện trước khi tất toán nợ. | VERIFIED_PARTIAL |
+| Điều 57(6)(d) | Bất động sản thế chấp để vay vốn/thanh toán cho tổ chức, cá nhân khác; khi chuyển nhượng toàn bộ/một phần để thanh toán nợ, cá nhân có tài sản hoặc tổ chức/cá nhân làm thủ tục chuyển nhượng thay phải khai, nộp thuế hoặc khai thay, nộp thay trước khi thanh toán nợ. | Là ngoại lệ dẫn chiếu tại Điều 67(4)(c); cần xác định ai đứng ra chuyển nhượng và thời điểm thanh toán nợ. | VERIFIED_PARTIAL |
+| Điều 57(6)(đ) | Trường hợp chuyển nhượng bất động sản theo quyết định thi hành án: cá nhân chuyển nhượng khai, nộp thuế; tổ chức/cá nhân mua tài sản đấu giá khai, nộp thay cho cá nhân. Riêng bất động sản bị cơ quan nhà nước có thẩm quyền tịch thu, bán đấu giá và tiền bán nộp ngân sách theo quy định thì không phải khai, nộp thuế TNCN. | Điều 67(4)(c) dẫn chiếu cả điểm đ; phải phân biệt bán đấu giá thi hành án với tài sản bị tịch thu nộp ngân sách. | VERIFIED_PARTIAL |
+
+### E.3. Kết luận kiểm soát viện dẫn
+
+1. Điều 67(4)(b) không tạo miễn thuế; đây là quy tắc phân định trường hợp không khấu trừ/khai thay/nộp thay, nhưng giữ lại các trường hợp cụ thể thuộc Điều 56(2), (3), (5).
+2. Điều 67(4)(c) không tạo miễn thuế; giữ lại các trường hợp thuộc Điều 57(5)(b), (d) và Điều 57(6)(c), (d), (đ).
+3. Phải lưu loại giao dịch, hợp đồng, chủ thể nhận chuyển nhượng/nhận vốn, sự kiện đăng ký quyền, xử lý tài sản bảo đảm, thi hành án và chứng từ nộp thuế để xác định đúng chủ thể kê khai/khấu trừ.
+4. Đây là bản bóc tách theo các trang đã xem trực tiếp; cần đối chiếu lại từng câu chữ với bản Công báo số 402 và thẩm định độc lập trước khi chuyển trạng thái VERIFIED.
