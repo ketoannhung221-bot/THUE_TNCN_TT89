@@ -14,7 +14,7 @@
 
 | Instrument | Official source / evidence inspected | Result of this review | Status |
 |---|---|---|---|
-| Law 109/2025/QH15 | Government legal database record and signed 15-page PDF; first page inspected; official consolidated-law publication 112/VBHN-VPQH also located | Metadata/effective date confirmed. The PDF's full 15-page content has not yet been reviewed article-by-article in this pass. Do not close BLK-001. | PARTIAL |
+| Law 109/2025/QH15 | Government legal database and Cong Bao record; full 15-page text extracted from a Government-hosted PDF under the duthaovbpl archive; signed Cong Bao PDF/DOCX link identified but binary compare unavailable | Articles 1–29 reviewed from the Government-hosted full-text copy. Salary/wage provisions: Articles 8–11; progressive schedule Article 9; personal/dependent deduction Article 10; tax-year application Article 29(2). Because the extracted copy is under the duthaovbpl path, exact byte/text comparison against the signed Cong Bao copy remains required. | TEXT REVIEWED — SIGNED COPY DIFF PENDING |
 | Law 09/2026/QH16 | Government legal database record and complete signed 2-page PDF; both pages visually inspected | Article 1 amends Clause 1 Article 7 of Law 109 by making the business-income non-taxable revenue threshold subject to Government determination. Article 5(2) makes Articles 1–3 effective from 01/01/2026. Articles 2–3 amend VAT and CIT provisions, not salary/wage PIT. This does not establish any change to the salary progressive schedule or personal deductions. | TEXT REVIEWED — LIMITED SCOPE |
 | Decree 253/2026/NĐ-CP | Government legal database record and signed 61-page PDF link; official Government publication reproducing Article 51 inspected | Article 51(1) states that income-paying organizations/individuals and resident individuals with salary/wage income are responsible for annual finalization, subject to the individual-specific exceptions in the provision. Full 61-page decree not yet reviewed article-by-article. | PARTIAL |
 | Decree 252/2026/NĐ-CP | Government legal database record and signed 133-page PDF; page 21 of signed PDF directly inspected; official Government guidance on filing deadlines cross-checked | Article 10(5)(a): tax-finalization return deadline is the last day of the third month from the end of the finalization period. Article 10(5)(c) separately sets the fourth-month deadline for individuals directly finalizing salary/wage PIT. Full 133-page decree not yet reviewed article-by-article. | DEADLINE PROVISION VERIFIED; FULL TEXT PARTIAL |
@@ -30,6 +30,22 @@ The signed six-page Circular 87/2026/TT-BTC was inspected page-by-page. The inst
 - Article 6(2): replaces Circular 111/2013/TT-BTC and the cited PIT guidance provisions. Do not use Circular 111/2013 as the controlling source for 2026.
 
 Official signed PDF: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/87-btc.signed.pdf
+
+### Law 109 — full-text review findings for salary/wage scope
+
+The 15-page Government-hosted text was read from Article 1 through Article 29. The relevant salary/wage provisions are:
+- Article 3(2): salary, wages, remuneration, cash/non-cash benefits and other income categories are included, subject to statutory exclusions.
+- Article 8: resident salary/wage PIT is calculated on taxable income after statutory insurance/pension contributions and deductions under Articles 10 and 11; income is recognized when paid/received.
+- Article 9: five progressive brackets — annual taxable-income bands up to VND 120m, 360m, 720m, 1,200m and above VND 1,200m; rates 5%, 10%, 20%, 30%, 35%.
+- Article 10(1): personal deduction VND 15.5m/month (VND 186m/year); dependent deduction VND 6.2m/month. Article 10(3)-(4) sets the one-taxpayer-per-dependent principle and dependent categories.
+- Article 11: charitable/humanitarian contributions and health/education expenses may be deducted subject to Government detail, invoice/document requirements and no duplicate funding.
+- Article 29(1)-(3): effective 01/07/2026; resident salary/wage income provisions apply from tax year 2026; the prior PIT Law 04/2007 provisions on resident business and salary/wage income cease from tax year 2026.
+
+**Source qualification:** the full text was extracted from a Government-hosted PDF at `datafiles.chinhphu.vn/cpp/files/duthaovbpl/2026/Thang3/5.-luat-thue-thu-nhap-ca-nhan-so-109.pdf`. The official Cong Bao record confirms promulgation metadata and links a signed DOCX/PDF, but the download stream did not yield a readable signed file in this pass. Therefore, use the text findings for provisional mapping only; keep BLK-001 PARTIAL_VERIFIED until the signed copy is compared.
+
+Official records:
+- Cong Bao record and signed-file links: https://congbao.chinhphu.vn/van-ban/luat-so-109-2025-qh15-468671.htm
+- Government-hosted full-text copy: https://datafiles.chinhphu.vn/cpp/files/duthaovbpl/2026/Thang3/5.-luat-thue-thu-nhap-ca-nhan-so-109.pdf
 
 ## 3. Confirmed annual filing deadline — organization paying income
 
