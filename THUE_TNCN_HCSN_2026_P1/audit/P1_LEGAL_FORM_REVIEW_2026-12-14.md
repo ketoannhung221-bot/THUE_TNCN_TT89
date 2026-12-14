@@ -37,7 +37,7 @@ Official signed PDF: https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/87-btc.
 
 1. Decree 253/2026/NĐ-CP, Article 51(1): income-paying organizations/individuals have annual PIT finalization responsibility, subject to the provision's exceptions for individuals.
 2. Decree 252/2026/NĐ-CP, Article 10(5)(a): tax-finalization returns are due no later than the last day of the third month from the end of the finalization period.
-3. PIT finalization period is the calendar year under Decree 252, Article 1 / provision on determining tax periods. For calendar-year 2026, the third month after 31/12/2026 ends on 31/03/2027.
+3. For the project's calendar-year 2026 finalization period ending 31/12/2026, the third month after the period end closes on 31/03/2027. This date calculation applies the general deadline rule in Article 10(5)(a); it does not rely on an unverified article reference.
 4. Article 10(5)(c) is a separate fourth-month rule for individuals directly finalizing salary/wage PIT; it does not replace the organization deadline.
 
 **Production calendar value:** `2027-03-31`  
