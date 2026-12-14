@@ -1,0 +1,15 @@
+blocker_id,severity,area,description,evidence_required,status,owner_action
+BLK-001,CRITICAL,LEGAL,Chưa đọc toàn văn và đối chiếu điều khoản của Luật 109/2025/QH15,PDF/official text plus article-level mapping,OPEN,Legal reviewer
+BLK-002,CRITICAL,LEGAL,Chưa đọc toàn văn Luật 09/2026/QH16 và xác định chính xác điều khoản sửa đổi Luật TNCN,Official signed text plus before/after mapping,OPEN,Legal reviewer
+BLK-003,HIGH,LEGAL,Identifier “Luật 33/2026/QH16” không khớp; Công báo xác định là Nghị quyết 33 về bổ nhiệm Bộ trưởng,User confirmation of intended document or close blocker as not tax-related,OPEN,Project owner
+BLK-004,CRITICAL,LEGAL,Chưa đọc toàn văn NĐ253 và NĐ252 và map điều khoản liên quan tổ chức trả thu nhập,Full official texts and article-level citations,OPEN,Legal reviewer
+BLK-005,HIGH,LEGAL,Chưa đọc toàn văn TT87 và TT89; chưa đối chiếu Quyết định 2551 với nội dung TT89 đã đính chính,Full official texts and correction diff,OPEN,Legal reviewer
+BLK-006,CRITICAL,FORMS,Chưa xác minh field schema, mã chỉ tiêu, kiểu dữ liệu, required/conditional, quan hệ tổng hợp cho 05/QTT và phụ lục,Official annex files and current HTKK/eTax schema,OPEN,Form analyst
+BLK-007,HIGH,FORMS,Chưa xác định chính xác mốc triển khai toàn bộ bộ mẫu TT89 theo Điều 99(2); HTKK notice mới chỉ xác nhận 05/QTT,Official rollout notice and all annex versions,OPEN,Form analyst
+BLK-008,MEDIUM,FORMS,05/KK-TNCN và phụ lục kê khai khấu trừ trong kỳ chưa được xác minh,Official form and instructions,OPEN,Form analyst
+BLK-009,CRITICAL,ENGINE,Chưa xác minh chính sách làm tròn và định dạng số tiền/thuế trên tờ khai,Exact legal provision and official form/HTKK behavior,OPEN,Tax analyst
+BLK-010,HIGH,ENGINE,Chưa có reviewer độc lập xác nhận biểu thuế, giảm trừ, khấu trừ và test expected outputs,Independent signed review record,OPEN,Independent reviewer
+BLK-011,HIGH,2027,NĐ399 có hiệu lực 01/01/2027; chưa đọc toàn văn và khóa mức lương tối thiểu vùng theo phụ lục,Official PDF and region mapping,OPEN,Payroll analyst
+BLK-012,HIGH,2027,NĐ398/NQ43: chưa kiểm tra đầy đủ điều kiện giảm 30%, phương pháp và cách đối trừ,Official texts and eligibility decision table,OPEN,Legal reviewer
+BLK-013,MEDIUM,REPOSITORY,AGENTS.md trỏ references/ và scripts/ nhưng files tham chiếu đang ở root; script path not found,Approved repository layout decision,OPEN,Technical lead
+BLK-014,MEDIUM,PROJECT,RC 0.2.0 không có dấu vết trong main search; cần chỉ rõ tag/branch/commit nếu tồn tại ngoài main,Exact ref or release evidence,OPEN,Technical lead
