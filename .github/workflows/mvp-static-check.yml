@@ -39,3 +39,5 @@ jobs:
           name: tncn-hcsn-mvp-0.1.0
           path: dist/tncn-hcsn-mvp-0.1.0.zip
           retention-days: 30
+      - name: Mark validation complete
+        run: echo "MVP checks completed"
