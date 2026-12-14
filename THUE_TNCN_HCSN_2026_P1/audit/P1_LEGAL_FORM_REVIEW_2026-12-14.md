@@ -273,3 +273,36 @@ Official Gazette entry and signed files: https://congbao.chinhphu.vn/van-ban/quy
 - Steps 3–5: NOT STARTED / BLOCKED by missing signed-form extraction and schemas.
 - Legal and business independent reviewer: not yet assigned; no approval recorded.
 - P1.1 remains INCOMPLETE. No engine implementation, XML generation, eTax submission or production use is approved.
+
+
+---
+
+## 10. Rà soát tiếp NĐ252/NĐ253 — bản ký, tranche 2 — 14/12/2026
+
+Đã xem trực tiếp thêm các trang bản ký để lập bảng điều khoản cho nhóm quy tắc liên quan đến tiền lương, tiền công, khấu trừ và quyết toán. Bảng làm việc lưu tại `audit/DECREE_252_253_ARTICLE_MAP_2026-12-14.md`.
+
+### NĐ252
+- Trang in 12–13: Điều 6 về đăng ký thuế; có đăng ký điện tử/liên thông, đăng ký trực tiếp và thời hạn đăng ký thay cho cá nhân/người phụ thuộc.
+- Trang in 21–23: Điều 10 về thời hạn nộp hồ sơ khai thuế; Điều 11 về trường hợp không phải nộp hồ sơ.
+- Trang in 24–27: Điều 12 về khai bổ sung; có nhánh theo trạng thái thanh tra/kiểm tra/điều tra, sai sót và xử lý nghĩa vụ thuế.
+- Chưa rà soát đủ 133 trang; các điều về nộp thuế, hoàn thuế, tiền chậm nộp, xử lý hồ sơ và giao dịch điện tử còn phải rà soát.
+
+### NĐ253
+- Trang in 4–9: Điều 8 về thu nhập tiền lương, tiền công; đã thấy nhóm lợi ích, khoán chi, tiền ăn giữa ca, nhà ở, phụ cấp và khoản không tính vào thu nhập chịu thuế. Chưa coi là trích xuất đủ Điều 8.
+- Trang in 13: Điều 17 về quy đổi thu nhập chịu thuế bằng ngoại tệ/hiện vật.
+- Trang in 18: Điều 26–27 về tiền lương làm đêm/làm thêm/không nghỉ phép và tiền lương hưu.
+- Trang in 31–35: Điều 47–50 về giảm trừ gia cảnh, người phụ thuộc, giảm trừ khác và khấu trừ thuế; Điều 50 mới xem một phần.
+- Trang in 38–39: Điều 51 về trách nhiệm quyết toán và trường hợp ủy quyền.
+- Trang in 52: Điều 64 về thu nhập tiền lương, tiền công của cá nhân không cư trú.
+- Trang in 54–56: Điều 66–68 về kỳ tính thuế, khấu trừ/khai/nộp thay, quyết toán và hoàn thuế.
+- Trang in 57: Điều 69–70 về hiệu lực và chuyển tiếp; ghi nhận quy định chuyển tiếp cho tiền lương, tiền công năm 2026.
+- Một số trang không đọc được trong phiên; nhiều khoản/điểm cần đối chiếu thêm.
+
+### Các điểm kiểm soát
+1. Không đồng nhất “không phát sinh trả thu nhập” với “có trả nhưng không phát sinh khấu trừ”.
+2. Không đồng nhất hạn quyết toán tổ chức theo Điều 10(5)(a) NĐ252 với hạn cá nhân tự quyết toán tại Điều 10(5)(c).
+3. Điều 12 NĐ252 có nhánh khai bổ sung theo trạng thái thanh tra/kiểm tra/điều tra và tính chất sai sót.
+4. Điều 50 và 67 NĐ253 có nhiều loại thu nhập/chủ thể chi trả và ngoại lệ; chưa thể rút thành một quy tắc khấu trừ duy nhất.
+5. Điều 70 NĐ253 cần ánh xạ vào kỳ khai 2026; không yêu cầu nộp lại hồ sơ tháng/quý đã khai trước ngày Nghị định hiệu lực trong phạm vi khoản 2, mà điều chỉnh ở quyết toán năm 2026.
+
+**Gate:** vẫn P1.1_INCOMPLETE. Bảng điều khoản có trạng thái VERIFIED_PARTIAL; chưa phải thẩm định pháp lý, chưa đóng BLK-004.
