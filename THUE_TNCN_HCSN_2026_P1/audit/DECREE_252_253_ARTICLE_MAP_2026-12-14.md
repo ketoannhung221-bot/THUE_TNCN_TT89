@@ -84,3 +84,25 @@ Các trang in đã xem trực tiếp theo từng tranche: 1, 3–16, 18–26, 31
 - Chưa xác minh field schema, XML/eTax, quy tắc làm tròn hoặc quy tắc tổng hợp biểu mẫu.
 - Chưa có reviewer độc lập.
 
+
+
+## E. Bổ sung viện dẫn chéo Điều 56 và Điều 57 NĐ253 (14/12/2026)
+
+Nguồn PDF ký Chính phủ, trang in 44–48. Bản bóc chi tiết: `ARTICLE_56_57_ND253_CROSS_REFERENCES_2026-12-14.md`.
+
+| Điều khoản | Phạm vi đọc trực tiếp bổ sung | Trạng thái |
+|---|---|---|
+| Điều 56 khoản 1 | Cá nhân chuyển nhượng vốn tự khai, nộp, trừ khoản 5 | VERIFIED_PARTIAL |
+| Điều 56 khoản 2 | Chuyển nhượng chứng khoán: chủ thể thuộc khoản 4 Điều 55 khấu trừ 0,1% trên giá chuyển nhượng | VERIFIED_PARTIAL |
+| Điều 56 khoản 3 | Góp vốn bằng phần vốn góp/chứng khoán; tổ chức nhận vốn góp khai/nộp thay khi chuyển nhượng, rút vốn, giải thể; nhánh cá nhân tự khai nếu tổ chức đã giải thể/phá sản mà chưa làm | VERIFIED_PARTIAL |
+| Điều 56 khoản 4 điểm a–b | Xác định chủ thể khấu trừ theo kênh giao dịch chứng khoán, đăng ký tập trung, lưu ký và ủy quyền quản lý danh sách cổ đông; trường hợp còn lại cá nhân trực tiếp khai | VERIFIED_PARTIAL |
+| Điều 56 khoản 5 | Nghĩa vụ thuế trước khi thay đổi danh sách thành viên/cổ đông; doanh nghiệp khai/nộp thay nếu đã thay đổi khi cá nhân chưa hoàn thành | VERIFIED_PARTIAL |
+| Điều 56 khoản 6 | Hồ sơ, thủ tục theo pháp luật quản lý thuế | VERIFIED_PARTIAL |
+| Điều 57 khoản 1–4 | Thuế suất 2%; xác định giá đất, nhà/công trình, công trình tương lai và đơn giá cho thuê lại theo các điều kiện cụ thể | VERIFIED_PARTIAL |
+| Điều 57 khoản 5 điểm a–d | Thời điểm tính thuế theo hợp đồng có hiệu lực, thỏa thuận người mua nộp thay, hồ sơ nhà/công trình tương lai, góp vốn bằng bất động sản | VERIFIED_PARTIAL |
+| Điều 57 khoản 6 điểm a–e | Đồng sở hữu; ủy quyền; xử lý tài sản bảo đảm; chuyển nhượng để thanh toán nợ; thi hành án/đấu giá; chuyển đổi nhà đất | VERIFIED_PARTIAL |
+| Điều 57 khoản 7 | Hồ sơ, thủ tục theo pháp luật quản lý thuế | VERIFIED_PARTIAL |
+
+**Đối chiếu Điều 67(4):** các trường hợp bị loại khỏi ngoại lệ tại điểm b gồm Điều 56(2), (3), (5); tại điểm c gồm Điều 57(5)(b), (d) và Điều 57(6)(c), (d), (đ). Các nhánh này đã được lập ma trận điều kiện và dữ liệu cần phân loại trong tài liệu bóc tách riêng. Không suy rộng các ngoại lệ vượt ngoài viện dẫn được ghi tại Điều 67(4).
+
+**Giới hạn:** đây là phần đọc bổ sung trên bản PDF ký Chính phủ; không phải xác nhận đối chiếu Công báo. Điều 56–57 và các điều khác của NĐ253 vẫn ở trạng thái VERIFIED_PARTIAL cho đến khi hoàn thành rà soát toàn văn và reviewer độc lập.
