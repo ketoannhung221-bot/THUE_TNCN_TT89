@@ -8,7 +8,7 @@ Secure workflow/data foundation while preserving the 0.1.0 UI baseline. No tax e
 - PostgreSQL persistence and explicit unit membership checks on unit-scoped resources.
 - UNIT_ADMIN, ACCOUNTANT, REVIEWER and VIEWER roles.
 - Excel staging with exact header validation, formula rejection, size/row caps, Decimal validation and SHA-256 provenance.
-- Maker-checker approval; uploader cannot approve own batch.
+- Maker-checker approval; uploader cannot approve own batch.\n- Source-to-ledger reconciliation with exact matches, amount mismatches, source-only rows and ledger-only rows.
 - CSV export with spreadsheet formula neutralization.
 - Append-only audit events with per-unit hash chain and DB mutation-denial trigger.
 - Docker Compose local environment.
