@@ -12,3 +12,5 @@
 | DEC-009 | 2026-12-14 | Không đóng P1.1 và không bắt đầu P2 | ACTIVE | Toàn văn NĐ252/NĐ253/TT89/QĐ2551 và schema các mẫu quyết toán chưa hoàn tất; independent review pending |
 
 | DEC-010 | 2026-12-14 | Ghi nhận trực tiếp các trang đã kiểm tra của bản ký NĐ252/NĐ253 và nội dung đính chính QĐ2551; không đóng gate | ACTIVE | NĐ252/NĐ253 chưa đọc toàn văn; TT89 và phụ lục chưa đối chiếu toàn bộ; QĐ2551 chỉ hoàn tất phần nội dung đính chính tại khoản 5 Điều 99 |
+
+| DEC-011 | 2026-12-14 | Tạo bảng điều khoản làm việc từ các trang bản ký đã trực tiếp kiểm tra của NĐ252 và NĐ253; tiếp tục giữ gate mở | ACTIVE | Bảng có lưu vị trí điều/khoản và phạm vi đã xem; chưa đọc toàn văn, chưa kiểm tra hết ngoại lệ, chưa có thẩm định độc lập |
