@@ -4,7 +4,7 @@ on:
     branches: [work/p2-platform-foundation-2026-12-14]
     paths: ["backend/**","docker-compose.yml","product/PLATFORM-FOUNDATION.md",".github/workflows/platform-ci.yml"]
   pull_request:
-    branches: [main]
+    branches: [main, work/commercial-mvp-2026-12-14]
     paths: ["backend/**","docker-compose.yml","product/PLATFORM-FOUNDATION.md"]
   workflow_dispatch:
 jobs:
