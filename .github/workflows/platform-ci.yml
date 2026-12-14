@@ -1,0 +1,53 @@
+name: Platform foundation CI
+on:
+  push:
+    branches: [work/p2-platform-foundation-2026-12-14]
+    paths: ["backend/**","docker-compose.yml","product/PLATFORM-FOUNDATION.md",".github/workflows/platform-ci.yml"]
+  pull_request:
+    branches: [main, work/commercial-mvp-2026-12-14]
+    paths: ["backend/**","docker-compose.yml","product/PLATFORM-FOUNDATION.md"]
+  workflow_dispatch:
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: tncn
+          POSTGRES_USER: tncn
+          POSTGRES_PASSWORD: ci-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tncn -d tncn"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_URL: postgresql+asyncpg://tncn:ci-password@localhost:5432/tncn
+      GOOGLE_CLIENT_ID: ci-client-id
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - run: pip install -e ".[test]"
+      - name: Apply PostgreSQL schema migration in CI
+        run: |
+          python - <<'PY'
+          import asyncio, asyncpg, pathlib
+          async def main():
+              conn = await asyncpg.connect("postgresql://tncn:ci-password@localhost:5432/tncn")
+              await conn.execute(pathlib.Path("migrations/001_init.sql").read_text())
+              await conn.execute(pathlib.Path("migrations/002_tenant_rls.sql").read_text())
+              await conn.execute(pathlib.Path("dev/003_local_app_role.sql").read_text())
+              await conn.close()
+          asyncio.run(main())
+          PY
+      - run: docker compose -f ../docker-compose.yml config --quiet
+      - run: python tests/rls_smoke.py
+      - run: ruff check app tests
+      - run: pytest -q
