@@ -7,3 +7,6 @@
 | DEC-004 | 2026-12-14 | Candidate progressive brackets remain DRAFT_NOT_APPROVED | ACTIVE | Derived from project skill summary; full text verification pending |
 | DEC-005 | 2026-12-14 | Treat NĐ398 as separate business-income relief scope; do not apply to payroll by default | ACTIVE | Instrument title concerns NQ43 relief; detailed eligibility still pending |
 | DEC-006 | 2026-12-14 | Treat NĐ399 as 2027 minimum wage input, not PIT rate rule | ACTIVE | Instrument title and effective date indicate labor minimum wage scope |
+| DEC-007 | 2026-12-14 | Giữ hạn quyết toán năm 2026 của tổ chức tại 31/03/2027; phân biệt hạn cá nhân tại Điều 10(5)(c) NĐ252 | VERIFIED_PARTIAL | Đã kiểm tra trực tiếp trang 21–23 PDF ký NĐ252; toàn văn 133 trang vẫn mở |
+| DEC-008 | 2026-12-14 | Ghi nhận 05/KK-TNCN TT89 và PL 05-1/PBT-KK-TNCN có lộ trình HTKK từ Q4/2026 | VERIFIED_PARTIAL | Hướng dẫn HTKK và TTHC 2.002235 là bằng chứng về biểu mẫu/quy trình, chưa đủ field schema |
+| DEC-009 | 2026-12-14 | Không đóng P1.1 và không bắt đầu P2 | ACTIVE | Toàn văn NĐ252/NĐ253/TT89/QĐ2551 và schema các mẫu quyết toán chưa hoàn tất; independent review pending |
