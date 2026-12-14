@@ -1,5 +1,5 @@
 import enum, uuid
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from sqlalchemy import Boolean, Date, DateTime, Enum, ForeignKey, Integer, Numeric, String, Text, UniqueConstraint, JSON
 from sqlalchemy.dialects.postgresql import UUID
@@ -59,7 +59,7 @@ class Payment(Base):
     source_batch_id: Mapped[uuid.UUID]=mapped_column(ForeignKey("import_batches.id",ondelete="RESTRICT"))
     source_row_sha256: Mapped[str]=mapped_column(String(64))
     employee_internal_id: Mapped[str]=mapped_column(String(80))
-    payment_date: Mapped[datetime]=mapped_column(Date)
+    payment_date: Mapped[date]=mapped_column(Date)
     income_type: Mapped[str]=mapped_column(String(80))
     gross_income_vnd: Mapped[Decimal]=mapped_column(Numeric(20,2))
     withholding_tax_vnd: Mapped[Decimal]=mapped_column(Numeric(20,2))
