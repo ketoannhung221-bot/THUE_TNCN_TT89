@@ -18,3 +18,6 @@
 | DEC-012 | 2026-12-14 | Giữ Step 1 IN PROGRESS; chưa chuyển sang Step 2 TT89/QĐ2551 vì chưa đọc toàn văn NĐ252/NĐ253, chưa bóc đủ Điều 67(4), chưa đối chiếu nội dung bản ký Công báo theo từng trang | ACTIVE | Đã xem bổ sung Điều 10–12 NĐ252 và Điều 47–51, 66–70 NĐ253; metadata Công báo 401/402 khớp nhưng tệp Công báo không trích xuất được để so sánh nội dung từng chữ. P2, Tax Engine, XML và đóng gate tiếp tục bị cấm |
 
 | DEC-013 | 2026-12-14 | Đã bóc đủ cấu trúc Điều 67 khoản 4 điểm a–d từ bản PDF ký NĐ253 trên Cổng TTĐT Chính phủ; lưu thành tài liệu riêng; chưa xác nhận đồng nhất với bản ký Công báo và chưa đóng P1 | ACTIVE | Điều 67(4) đã đọc trực tiếp ở trang in 55–56; BLK-015 vẫn OPEN do PDF/DOCX Công báo chưa đọc được để so sánh nội dung từng chữ; các điều viện dẫn 56, 57 và phần còn lại của hai Nghị định còn phải rà soát |
+
+
+| DEC-014 | 2026-12-14 | Bóc tách Điều 56(1)–(6), Điều 57(1)–(7) NĐ253 và ánh xạ viện dẫn tại Điều 67(4)(b),(c); tiếp tục giữ P1 mở | ACTIVE | Đã xem trực tiếp trang in 44–48 của PDF ký Chính phủ; lưu ma trận trường hợp và dữ liệu cần phân loại. Chưa đối chiếu PDF/DOCX Công báo và chưa rà soát toàn văn NĐ252/NĐ253; reviewer độc lập chưa thực hiện |
