@@ -1,7 +1,7 @@
 name: Platform foundation CI
 on:
   push:
-    branches: [work/p2-platform-foundation-2026-12-14]
+    branches: [work/p2-platform-foundation-2026-12-14, work/recovery-hardening-2026-12-19]
     paths: ["backend/**","docker-compose.yml","product/PLATFORM-FOUNDATION.md",".github/workflows/platform-ci.yml"]
   pull_request:
     branches: [main, work/commercial-mvp-2026-12-14]
