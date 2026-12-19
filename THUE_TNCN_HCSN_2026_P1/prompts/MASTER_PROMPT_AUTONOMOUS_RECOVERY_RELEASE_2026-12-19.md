@@ -305,6 +305,7 @@ Nếu bất kỳ điều kiện nào chưa đủ: `NOT ACCEPTED`; phát hành du
 8. Deployment, backup/restore, incident response and operations runbooks.
 9. Commercial release checklist and reviewer sign-offs.
 10. ZIP snapshot only if actually built, checksum-verified, unzipped and manifest-reconciled.
+11. Requirement Traceability Matrix linking each product requirement to repository files, implementation evidence, tests, reviewers, blockers and release gate.
 
 Mỗi báo cáo phải có:
 - Status: COMPLETE / INCOMPLETE / CONFLICT.
