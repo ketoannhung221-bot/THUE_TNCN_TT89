@@ -94,7 +94,7 @@ def extract_pdf(path,label):
   subprocess.run(["pdftoppm","-f",str(i+1),"-l",str(i+1),"-r",str(DPI),"-gray","-png","-singlefile",str(path),str(prefix)],check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
   img=Path(str(prefix)+".png")
   tsv=subprocess.run(["tesseract",str(img),"stdout","-l",LANG,"--psm",str(PSM),"tsv"],check=True,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE).stdout
-  words=[r for r in csv.DictReader(tsv.splitlines(),delimiter="\\t") if r.get("level")=="5" and r.get("text","").strip()]
+  words=[r for r in csv.DictReader(tsv.splitlines(),delimiter=chr(9)) if r.get("level")=="5" and r.get("text","").strip()]
   conf=[]
   for w in words:
    try:
