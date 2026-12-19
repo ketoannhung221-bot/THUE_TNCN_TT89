@@ -22,7 +22,10 @@ SOURCES={
 "ND252_SIGNED_PDF":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/252-ndcp.signed.pdf",
 "ND253_GAZETTE_PDF":"https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwaJVtTUJPtqt6_lxqg89MBE9w0Ahp0jaBu4h67G-24sWp0vNKOhoNM41e76JjAiCSnMVqA239VFpOTCZLrY_ZaQ~~&file_name=2026_402_253%2f2026%2fN%c4%90-CP.pdf",
 "ND253_GAZETTE_DOCX":"https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwaJVtTUJPtqt6_lxqg89MBMWfZRHuL9JemxEZaVy4dwquNShFdicIRy2L4yED4zEmESB4aunW0v1ZvfNIceefOQ~~&file_name=2026_402_253%2f2026%2fN%c4%90-CP.docx",
-"ND253_SIGNED_PDF":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/253m-ndcp.signed.pdf"}
+"ND253_SIGNED_PDF":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/253m-ndcp.signed.pdf",
+"TT89_SIGNED_PDF":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/89-btc.signed.pdf",
+"TT89_CORRECTION_SIGNED_PDF":"https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/dinh-chinh-tt-89-2026-btc.signed.pdf",
+"QD2551_GAZETTE_PDF":"https://g7.cdnchinhphu.vn/api/download/stream?Url=tm-8mq6BhNw0NbrKRhTDAaHMpvrqWaeHuYm7lW3HNfzTzww8Myg35dDL_fJB4izwZVTG9Msw9g0y-hB5WdcdY-bzNSzhhmMRF-pupzOCI75AJEhl_B0giXuimpXWMfTjPkurU-kA0NDbUO8N9SCBpA~~&file_name=2026_524_2551%2FQ%C4%90-BTC.pdf"}
 def sha256(p):
  h=hashlib.sha256()
  with open(p,"rb") as f:
