@@ -17,6 +17,7 @@ This repository contains research artifacts, a UI preview and a platform foundat
 5. [Article coverage matrix for NĐ252/NĐ253](THUE_TNCN_HCSN_2026_P1/audit/ARTICLE_COVERAGE_STATUS_2026-12-14.csv)
 6. [Decision Log](THUE_TNCN_HCSN_2026_P1/decisions/DECISION_LOG.md)
 7. [Master autonomous recovery and release prompt](THUE_TNCN_HCSN_2026_P1/prompts/MASTER_PROMPT_AUTONOMOUS_RECOVERY_RELEASE_2026-12-19.md)
+8. [Requirement traceability matrix](THUE_TNCN_HCSN_2026_P1/audit/REQUIREMENT_TRACEABILITY_2026-12-19.md)
 
 ## Baseline branches
 
