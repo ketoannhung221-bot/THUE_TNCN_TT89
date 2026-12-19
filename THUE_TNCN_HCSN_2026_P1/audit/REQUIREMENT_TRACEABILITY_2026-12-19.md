@@ -33,7 +33,7 @@
 
 - Backend P2 baseline CI run: https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50463195826 — passed the foundation tests on commit `490db960...`.
 - Backend recovery CI run: https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464467872 — passed migration, Compose config, RLS smoke, Ruff and pytest on commit `6a576f3e...`, including the reconciliation ambiguity tests added immediately before that commit.
-- P0 official source extraction/comparison: https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50463986589 — status must be checked from the live run; as of the last verification it was IN_PROGRESS and had no uploaded artifact.
+- P0 official source extraction/comparison: https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464770786 — last verified QUEUED; no result or artifact yet.
 
 ## Acceptance interpretation
 
