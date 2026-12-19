@@ -19,11 +19,11 @@ Kết quả kiểm tra hồ sơ hiện tại:
 
 | Chỉ tiêu | Kết quả |
 |---|---:|
-| Blocker đang đăng ký | 22 |
-| CRITICAL | 9 |
-| HIGH | 10 |
+| Blocker đang đăng ký | 25 |
+| CRITICAL | 10 |
+| HIGH | 12 |
 | MEDIUM | 3 |
-| OPEN | 16 |
+| OPEN | 19 |
 | PARTIAL_VERIFIED | 3 |
 | VERIFIED_PARTIAL | 3 |
 | Nguồn trong Source Manifest | 58 |
@@ -371,3 +371,7 @@ Với mục tiêu bán cho nhiều đơn vị HCSN, kiến trúc nên được c
 **Lý do:** mục tiêu multi-tenant, role-based authorization, RLS, kiểm toán, lưu trữ chứng từ, backup/restore và quản lý secrets cần một system of record và API security boundary nhất quán. LocalStorage và Apps Script HTML Service hiện tại chỉ đáp ứng demo/preview.
 
 **Phương án không khuyến nghị:** triển khai sản phẩm thương mại bằng cách chỉ deploy giao diện hiện tại trên Apps Script, lưu state trong localStorage hoặc dùng Google Sheets như database cho mọi giao dịch thuế. Chỉ cân nhắc phương án Workspace-first nếu sản phẩm được thu hẹp thành công cụ nội bộ một đơn vị, có tenant/scope/role rõ và được privacy/security reviewer chấp thuận.
+
+
+## 12. Ma trận truy vết yêu cầu
+Ma trận `REQUIREMENT_TRACEABILITY_2026-12-19.md` được lập để đối chiếu từng yêu cầu với bằng chứng UI/backend/test và trạng thái. Ma trận phân biệt rõ IMPLEMENTED, PREVIEW ONLY, CI PASS, PARTIAL, BLOCKED và NOT TESTED; không suy từ một bằng chứng sang nghiệm thu toàn hệ thống.
