@@ -346,3 +346,28 @@ Không được gộp G1/G2 vào G4 chỉ để bắt đầu viết engine sớm
 - TT89 metadata: https://vanban.chinhphu.vn/?docid=218974&pageid=27160
 
 **Disclaimer:** Đây là kết quả rà soát kỹ thuật và hồ sơ bằng nguồn công khai. Không thay thế thẩm định của chuyên gia pháp lý/thuế/bảo mật độc lập, không phải xác nhận của cơ quan thuế và không tạo quyền sử dụng dữ liệu thật hoặc nộp hồ sơ thuế.
+
+---
+
+## 11. Kiến trúc mục tiêu khuyến nghị
+
+Với mục tiêu bán cho nhiều đơn vị HCSN, kiến trúc nên được chia thành các lớp:
+
+| Lớp | Định hướng | Vai trò |
+|---|---|---|
+| Frontend | Web client responsive, OIDC/Google Workspace identity | Giao diện nghiệp vụ, hiển thị theo tenant/unit |
+| API | FastAPI hiện có, versioned REST | AuthN/AuthZ, workflow, validation, audit, business services |
+| Database | PostgreSQL hiện có, tenant/unit RLS | System of record, versioned snapshots, immutable records |
+| Rules | Tax Rule Service độc lập, Decimal | Chỉ chạy khi Legal Gate và form schema đã khóa |
+| Forms | Form Registry + Mapping Engine | Quản lý schema/versions; không hardcode vào UI |
+| Files | Object storage được mã hóa, malware scanning | Chứng từ, hồ sơ, export, retention |
+| Workflow | Background jobs / queue có retry và idempotency | Import, reconcile, notify, controlled export |
+| Monitoring | Centralized logs/metrics/traces, alert | Giám sát, audit, incident response |
+| Workspace | Apps Script/Sheets/Drive connectors có quyền tối thiểu | Nhập/xuất nội bộ và automation có kiểm soát |
+| Portal | Google Sites hoặc public site | Tài liệu, hướng dẫn, thông tin sản phẩm; không lưu dữ liệu thuế |
+
+**Phương án đề xuất:** giữ FastAPI/PostgreSQL P2 làm nền; không thay framework backend. Giữ giao diện MVP làm tài liệu UX/baseline; xây lớp frontend web gọi API có OIDC/tenant authorization. Apps Script tiếp tục là adapter/connector cho Google Workspace hoặc tiện ích triển khai nội bộ, không được giữ dữ liệu chính trong localStorage. Google Sites là cổng nội dung, không phải nơi thực thi nghiệp vụ.
+
+**Lý do:** mục tiêu multi-tenant, role-based authorization, RLS, kiểm toán, lưu trữ chứng từ, backup/restore và quản lý secrets cần một system of record và API security boundary nhất quán. LocalStorage và Apps Script HTML Service hiện tại chỉ đáp ứng demo/preview.
+
+**Phương án không khuyến nghị:** triển khai sản phẩm thương mại bằng cách chỉ deploy giao diện hiện tại trên Apps Script, lưu state trong localStorage hoặc dùng Google Sheets như database cho mọi giao dịch thuế. Chỉ cân nhắc phương án Workspace-first nếu sản phẩm được thu hẹp thành công cụ nội bộ một đơn vị, có tenant/scope/role rõ và được privacy/security reviewer chấp thuận.
