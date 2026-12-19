@@ -126,7 +126,7 @@ async def reconcile_payments(unit_id: str,request: Request,file: UploadFile=File
         raise HTTPException(415,"Only .xlsx files are accepted")
     raw=await file.read(settings.max_upload_bytes+1)
     source_rows,source_hash=parse_payment_workbook(raw)
-    ledger_rows=(await db.scalars(select(Payment).where(Payment.unit_id==uuid.UUID(unit_id)))).all()
+    ledger_rows=(await db.scalars(select(Payment).where(Payment.unit_id==uuid.UUID(unit_id)).order_by(Payment.payment_date,Payment.id))).all()
     report=compare_payment_rows(source_rows,ledger_rows)
     await write_audit(db,unit_id=uuid.UUID(unit_id),actor_id=principal.user.id,
         action="PAYMENTS_RECONCILED",entity_type="PaymentReconciliation",entity_id=source_hash,
@@ -134,7 +134,7 @@ async def reconcile_payments(unit_id: str,request: Request,file: UploadFile=File
         "source_rows":len(source_rows),"ledger_rows":len(ledger_rows),
         "matched":report["matched_count"],"amount_mismatches":report["amount_mismatch_count"],
         "missing_in_database":report["missing_in_database_count"],
-        "missing_in_source":report["missing_in_source_count"]})
+        "missing_in_source":report["missing_in_source_count"],"ambiguous_groups":report["ambiguous_group_count"],"ambiguous_source_rows":report["ambiguous_source_row_count"],"ambiguous_ledger_rows":report["ambiguous_ledger_row_count"]})
     await db.commit()
     return {"source_sha256":source_hash,"ledger_rows":len(ledger_rows),**report}
 
