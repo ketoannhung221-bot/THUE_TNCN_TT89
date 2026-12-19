@@ -39,3 +39,36 @@ def test_unmatched_source_and_ledger_rows_are_separated():
         [ledger(900,40,employee="EMP-B")])
     assert result["missing_in_database_count"]==1
     assert result["missing_in_source_count"]==1
+
+def test_duplicate_base_key_with_multiple_unmatched_candidates_is_ambiguous():
+    result = compare_payment_rows(
+        [source(2, 1000, 50), source(3, 1100, 55)],
+        [ledger(900, 40), ledger(950, 45)],
+    )
+    assert result["matched_count"] == 0
+    assert result["amount_mismatch_count"] == 0
+    assert result["ambiguous_group_count"] == 1
+    assert result["ambiguous_source_row_count"] == 2
+    assert result["ambiguous_ledger_row_count"] == 2
+    assert result["missing_in_database_count"] == 0
+    assert result["missing_in_source_count"] == 0
+
+
+def test_duplicate_exact_amounts_are_matched_as_a_multiset():
+    result = compare_payment_rows(
+        [source(2, 1000, 50), source(3, 1000, 50)],
+        [ledger(1000, 50), ledger(1000, 50)],
+    )
+    assert result["matched_count"] == 2
+    assert result["ambiguous_group_count"] == 0
+    assert result["amount_mismatch_count"] == 0
+
+
+def test_one_remaining_candidate_pair_is_reported_as_amount_mismatch():
+    result = compare_payment_rows(
+        [source(2, 1000, 50)],
+        [ledger(900, 40)],
+    )
+    assert result["amount_mismatch_count"] == 1
+    assert result["ambiguous_group_count"] == 0
+
