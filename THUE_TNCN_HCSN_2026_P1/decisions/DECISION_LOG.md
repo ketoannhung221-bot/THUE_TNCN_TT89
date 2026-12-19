@@ -33,3 +33,5 @@
 
 
 | DEC-017 | 2026-12-14 | Thay phương pháp đọc PDF bằng quy trình trích xuất độc lập có thể tái lập | ACTIVE | Đã thêm tools/compare_official_decrees.py và workflow .github/workflows/official-decree-compare.yml trên branch. Script tải 4 nguồn PDF/DOCX chính thức, lưu SHA-256, trích xuất PDF bằng pypdf, OCR trang ít text bằng Tesseract vie+eng, trích DOCX bằng python-docx, so sánh từng trang và xuất artifact. Workflow chưa được xác nhận chạy; chưa có kết quả hoặc biên bản so sánh thực tế. BLK-015 giữ OPEN. |
+
+| DEC-018 | 2026-12-19 | Cập nhật baseline HTKK lên 5.8.7; giữ riêng phạm vi kiểm tra 05/KK-TNCN TT89 và bảng kê thuế nộp thay; không suy ra schema 05/QTT thay đổi | ACTIVE | Thông báo Cục Thuế ngày 15/12/2026 xác định sử dụng từ 16/12/2026, chuyển kiểm tra [13]=[17] của PL 05-1/PBT-KK thành cảnh báo vàng và cập nhật xuất XML bảng kê thuế nộp thay. Chưa kiểm thử bộ cài Windows, chưa hash/signature verification, chưa UAT. TTHC 1.6.0 ngày 17/12/2026 gắn TT90/2026 về đăng ký thuế, không được dùng làm bằng chứng đổi schema 05/QTT. |
