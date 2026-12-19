@@ -150,7 +150,6 @@ def extract_pdf(path,label):
 PDF_COMPARE_PAIRS=[
  ("ND252_GAZETTE_PDF","ND252_SIGNED_PDF"),
  ("ND253_GAZETTE_PDF","ND253_SIGNED_PDF"),
- ("TT89_CORRECTION_SIGNED_PDF","QD2551_GAZETTE_PDF"),
 ]
 def normalize_compare_text(value):
  return " ".join(unicodedata.normalize("NFC",value or "").split())
