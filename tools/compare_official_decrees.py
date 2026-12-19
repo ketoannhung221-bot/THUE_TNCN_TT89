@@ -184,11 +184,23 @@ def compare_pdf_pairs(source_records):
    ratio=ocr_ratio if ocr_ratio is not None else native_ratio
    status="TEXT_SIMILARITY_HIGH_REVIEW_REQUIRED" if ratio is not None and ratio>=0.995 else "TEXT_DIFFERENCE_REVIEW_REQUIRED"
    if ratio is None: status="NO_COMPARABLE_TEXT_REVIEW_REQUIRED"
+   diff_file=None
+   if ratio is not None and ratio<0.995:
+    diff_file=f"{left}_vs_{right}_page_{page:03d}.diff.txt"
+    diff_lines=difflib.unified_diff(
+      (lo or ln).splitlines(),
+      (ro or rn).splitlines(),
+      fromfile=f"{left}:page:{page}",
+      tofile=f"{right}:page:{page}",
+      lineterm=""
+    )
+    (outdir/diff_file).write_text("\\n".join(diff_lines)+"\\n",encoding="utf-8")
    row={"left":left,"right":right,"page":page,
         "left_ocr_chars":len(lo),"right_ocr_chars":len(ro),
         "ocr_similarity":round(ocr_ratio,6) if ocr_ratio is not None else None,
         "left_native_chars":len(ln),"right_native_chars":len(rn),
         "native_similarity":round(native_ratio,6) if native_ratio is not None else None,
+        "difference_file":diff_file,
         "status":status,"manual_visual_review_required":True}
    all_rows.append(row)
    pair["pages_compared"]+=1
@@ -201,7 +213,7 @@ def compare_pdf_pairs(source_records):
   pair["reason"]="Normalized native/OCR similarity only; not a legal, visual, signature or annex equivalence finding."
   summaries.append(pair)
  fields=["left","right","page","left_ocr_chars","right_ocr_chars","ocr_similarity",
-         "left_native_chars","right_native_chars","native_similarity","status",
+         "left_native_chars","right_native_chars","native_similarity","difference_file","status",
          "manual_visual_review_required"]
  with (outdir/"page_comparison.csv").open("w",encoding="utf-8",newline="") as handle:
   writer=csv.DictWriter(handle,fieldnames=fields); writer.writeheader(); writer.writerows(all_rows)
