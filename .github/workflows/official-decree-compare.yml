@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - work/p1-legal-gate-2026-12-14
+      - work/recovery-hardening-2026-12-19
     paths:
       - "tools/compare_official_decrees.py"
       - ".github/workflows/official-decree-compare.yml"
