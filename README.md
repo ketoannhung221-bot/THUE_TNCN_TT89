@@ -32,7 +32,7 @@ Do not merge or publish from this branch until all release gates are independent
 ## Evidence and CI
 
 - P2 platform CI: [run 50463195826](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50463195826) — PASS for the tested foundation scope only.
-- Official source extraction/comparison: [run 50463986589](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50463986589) — check actual run result; do not infer completion while queued/in progress.
+- Official source extraction/comparison: [latest run 50464770786](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464770786) — last verified QUEUED; no result/artifact yet.
 - Draft platform PR: [PR #1](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/pull/1) — not merged; no independent review recorded.
 
 ## Data and safety boundary
