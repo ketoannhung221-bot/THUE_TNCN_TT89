@@ -126,7 +126,7 @@ Trên nhánh cô lập đã:
 - Tạo báo cáo cập nhật ngày 19/12.
 - Bổ sung probe `pdfsig` và so sánh tương đồng text theo từng trang trong script P0.
 
-Workflow trích xuất mới nhất tại thời điểm báo cáo: run `50463986589`, trạng thái IN_PROGRESS. Chưa có kết quả cuối và chưa có artifact. Không ghi nhận PASS cho việc trích xuất, đối chiếu hoặc kiểm tra chữ ký.
+Workflow trích xuất mới nhất tại thời điểm cập nhật: run `50464770786`, trạng thái QUEUED (run `50464591680` trước đó đang IN_PROGRESS). Chưa có kết quả cuối và chưa có artifact. Không ghi nhận PASS cho việc trích xuất, đối chiếu hoặc kiểm tra chữ ký.
 
 ---
 
