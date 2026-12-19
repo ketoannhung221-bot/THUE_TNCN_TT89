@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproducible extraction of official Gazette and Government-signed decrees."""
 from __future__ import annotations
-import csv, hashlib, json, os, subprocess, zipfile
+import csv, difflib, hashlib, json, os, re, subprocess, unicodedata, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from datetime import datetime, timezone
@@ -31,6 +31,39 @@ def sha256(p):
  with open(p,"rb") as f:
   for b in iter(lambda:f.read(1024*1024),b""): h.update(b)
  return h.hexdigest()
+def inspect_pdf_signature(path,label):
+ report=EX/f"{label}_pdfsig.txt"
+ try:
+  proc=subprocess.run(["pdfsig",str(path)],check=False,text=True,stdout=subprocess.PIPE,
+      stderr=subprocess.STDOUT,timeout=120)
+  output=proc.stdout or ""
+  report.write_text(output,encoding="utf-8")
+  signature_count=len(re.findall(r"Signature #\d+",output))
+  summary=[line.strip() for line in output.splitlines()
+      if re.search(r"Signature Validation|Certificate Validation|Signing Time|Signer Certificate",line,re.I)]
+  return {
+   "probe":"PDFSIG_OUTPUT_CAPTURED",
+   "exit_code":proc.returncode,
+   "signature_count":signature_count,
+   "summary":summary,
+   "report_file":str(report.relative_to(OUT)),
+   "certificate_chain_status":"NOT_TESTED",
+   "revocation_status":"NOT_TESTED",
+   "scope_note":"pdfsig output is evidence only; trusted chain, current revocation and trusted timestamp are not independently established."
+  }
+ except (FileNotFoundError,subprocess.TimeoutExpired) as e:
+  report.write_text(repr(e),encoding="utf-8")
+  return {
+   "probe":"NOT_AVAILABLE_OR_TIMEOUT",
+   "exit_code":None,
+   "signature_count":None,
+   "summary":[],
+   "report_file":str(report.relative_to(OUT)),
+   "certificate_chain_status":"NOT_TESTED",
+   "revocation_status":"NOT_TESTED",
+   "scope_note":repr(e)
+  }
+
 def download(name,url):
  p=RAW/(name+(".docx" if name.endswith("DOCX") else ".pdf"))
  if p.exists(): raise FileExistsError(f"Refusing to overwrite immutable source: {p}")
@@ -114,6 +147,77 @@ def extract_pdf(path,label):
   pages=list(pool.map(ocr_one,range(len(reader.pages))))
  (EX/f"{label}_pages.json").write_text(json.dumps(pages,ensure_ascii=False,indent=2),encoding="utf-8")
  return len(pages),sum(p["ocr_confidence_mean"] is None or p["ocr_confidence_mean"]<75 for p in pages)
+PDF_COMPARE_PAIRS=[
+ ("ND252_GAZETTE_PDF","ND252_SIGNED_PDF"),
+ ("ND253_GAZETTE_PDF","ND253_SIGNED_PDF"),
+ ("TT89_CORRECTION_SIGNED_PDF","QD2551_GAZETTE_PDF"),
+]
+def normalize_compare_text(value):
+ return " ".join(unicodedata.normalize("NFC",value or "").split())
+def compare_pdf_pairs(source_records):
+ record_by_name={r["source"]:r for r in source_records}
+ outdir=EX/"page_comparisons"; outdir.mkdir(parents=True,exist_ok=True)
+ summaries=[]; all_rows=[]
+ for left,right in PDF_COMPARE_PAIRS:
+  a,b=record_by_name.get(left),record_by_name.get(right)
+  pair={"left":left,"right":right,"status":"NOT_COMPARABLE",
+        "left_pages":a.get("pages") if a else None,
+        "right_pages":b.get("pages") if b else None,
+        "page_count_match":None,"pages_compared":0,
+        "high_text_similarity_pages":0,"manual_review_required":True,
+        "legal_equivalence_conclusion":"NOT_MADE"}
+  if not a or not b or a.get("status")!="OK" or b.get("status")!="OK":
+   pair["reason"]="One or both source extractions failed."
+   summaries.append(pair); continue
+  left_pages=int(a.get("pages",0)); right_pages=int(b.get("pages",0))
+  pair["page_count_match"]=left_pages==right_pages
+  for page in range(1,min(left_pages,right_pages)+1):
+   l_ocr=OCR/f"{left}_page_{page:03d}.txt"
+   r_ocr=OCR/f"{right}_page_{page:03d}.txt"
+   l_native=NATIVE/f"{left}_page_{page:03d}.txt"
+   r_native=NATIVE/f"{right}_page_{page:03d}.txt"
+   lo=normalize_compare_text(l_ocr.read_text(encoding="utf-8")) if l_ocr.exists() else ""
+   ro=normalize_compare_text(r_ocr.read_text(encoding="utf-8")) if r_ocr.exists() else ""
+   ln=normalize_compare_text(l_native.read_text(encoding="utf-8")) if l_native.exists() else ""
+   rn=normalize_compare_text(r_native.read_text(encoding="utf-8")) if r_native.exists() else ""
+   ocr_ratio=difflib.SequenceMatcher(None,lo,ro).ratio() if lo and ro else None
+   native_ratio=difflib.SequenceMatcher(None,ln,rn).ratio() if ln and rn else None
+   ratio=ocr_ratio if ocr_ratio is not None else native_ratio
+   status="TEXT_SIMILARITY_HIGH_REVIEW_REQUIRED" if ratio is not None and ratio>=0.995 else "TEXT_DIFFERENCE_REVIEW_REQUIRED"
+   if ratio is None: status="NO_COMPARABLE_TEXT_REVIEW_REQUIRED"
+   row={"left":left,"right":right,"page":page,
+        "left_ocr_chars":len(lo),"right_ocr_chars":len(ro),
+        "ocr_similarity":round(ocr_ratio,6) if ocr_ratio is not None else None,
+        "left_native_chars":len(ln),"right_native_chars":len(rn),
+        "native_similarity":round(native_ratio,6) if native_ratio is not None else None,
+        "status":status,"manual_visual_review_required":True}
+   all_rows.append(row)
+   pair["pages_compared"]+=1
+   if status=="TEXT_SIMILARITY_HIGH_REVIEW_REQUIRED":
+    pair["high_text_similarity_pages"]+=1
+  if pair["page_count_match"]:
+   pair["status"]="TEXT_COMPARISON_COMPLETED_REVIEW_REQUIRED"
+  else:
+   pair["status"]="PAGE_COUNT_MISMATCH_REVIEW_REQUIRED"
+  pair["reason"]="Normalized native/OCR similarity only; not a legal, visual, signature or annex equivalence finding."
+  summaries.append(pair)
+ fields=["left","right","page","left_ocr_chars","right_ocr_chars","ocr_similarity",
+         "left_native_chars","right_native_chars","native_similarity","status",
+         "manual_visual_review_required"]
+ with (outdir/"page_comparison.csv").open("w",encoding="utf-8",newline="") as handle:
+  writer=csv.DictWriter(handle,fieldnames=fields); writer.writeheader(); writer.writerows(all_rows)
+ (outdir/"pair_summary.json").write_text(json.dumps(summaries,ensure_ascii=False,indent=2),encoding="utf-8")
+ lines=["# P0 — So sánh tương đồng văn bản theo trang","",
+        "- Điểm số đo tương đồng văn bản OCR/native sau chuẩn hóa Unicode và khoảng trắng.",
+        "- Mọi trang đều yêu cầu reviewer xem trực quan.",
+        "- Không tự kết luận PASS/ACCEPT hoặc đồng nhất pháp lý từ tỷ lệ tương đồng.","",
+        "| Cặp nguồn | Trang A/B | Đã so sánh | Tương đồng cao | Trạng thái |",
+        "|---|---:|---:|---:|---|"]
+ for item in summaries:
+  lines.append(f"| {item['left']} ↔ {item['right']} | {item.get('left_pages')} / {item.get('right_pages')} | {item.get('pages_compared')} | {item.get('high_text_similarity_pages')} | {item['status']} |")
+ (outdir/"COMPARISON_REPORT.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+ return summaries
+
 def main():
  manifest={"run_id":RUN_ID,"created_utc":datetime.now(timezone.utc).isoformat(),"tool_versions":{},"ocr_config":{"dpi":DPI,"languages":LANG,"psm":PSM},"sources":[]}
  for cmd in (["python","--version"],["tesseract","--version"],["pdftoppm","-v"]):
@@ -124,10 +228,12 @@ def main():
   try:
    p,digest,ctype,size=download(name,url); rec.update({"status":"OK","local_file":str(p.relative_to(OUT)),"bytes":size,"sha256":digest,"content_type":ctype})
    if name.endswith("_PDF"):
+    rec["signature_probe"]=inspect_pdf_signature(p,name)
     count,low=extract_pdf(p,name); rec.update({"pages":count,"low_confidence_pages_lt75":low,"native_text_and_ocr_saved_separately":True})
    else: rec.update(extract_docx(p))
   except Exception as e: rec.update({"status":"FAILED","error":repr(e)})
   manifest["sources"].append(rec)
+ manifest["page_comparisons"]=compare_pdf_pairs(manifest["sources"])
  (OUT/"extraction_manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
  lines=["# P0 — Hồ sơ trích xuất nguồn chính thức","",f"- Run: {RUN_ID}",f"- UTC: {manifest['created_utc']}",f"- OCR: Tesseract {LANG}, PSM {PSM}, {DPI} DPI, grayscale; cùng cấu hình cho cả bốn PDF.","- PDF/DOCX gốc giữ nguyên trong raw_sources; native text, OCR text và TSV/confidence lưu riêng.","- DOCX ZIP path chỉ chuẩn hóa trên bản sao trích xuất; không ghi đè tệp nguồn.","","| Nguồn | Trạng thái | Trang/khối nội dung | SHA-256 |","|---|---|---:|---|"]
  for r in manifest["sources"]: lines.append(f"| {r['source']} | {r['status']} | {r.get('pages',r.get('body_blocks','—'))} | {r.get('sha256','—')} |")
