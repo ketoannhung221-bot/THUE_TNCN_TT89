@@ -33,7 +33,7 @@
 
 - Backend P2 baseline CI run: https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50463195826 — passed the foundation tests on commit `490db960...`.
 - Backend recovery CI run: https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464467872 — passed migration, Compose config, RLS smoke, Ruff and pytest on commit `6a576f3e...`, including the reconciliation ambiguity tests added immediately before that commit.
-- P0 official source extraction/comparison: https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464770786 — last verified QUEUED; no result or artifact yet.
+- P0 official source extraction/comparison: https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464770786 — `completed / cancelled` at the configured 90-minute job limit. Partial artifact retained; only NĐ252 Gazette PDF was processed (native text 133/133 pages, OCR 51/133 pages); eight other declared source inputs were not reached; page comparison and final extraction manifest were not generated. Details: [P0_RUN_REVIEW_2026-12-23.md](P0_RUN_REVIEW_2026-12-23.md).
 
 ## Acceptance interpretation
 
