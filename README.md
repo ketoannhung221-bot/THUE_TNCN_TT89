@@ -18,6 +18,7 @@ This repository contains research artifacts, a UI preview and a platform foundat
 6. [Decision Log](THUE_TNCN_HCSN_2026_P1/decisions/DECISION_LOG.md)
 7. [Master autonomous recovery and release prompt](THUE_TNCN_HCSN_2026_P1/prompts/MASTER_PROMPT_AUTONOMOUS_RECOVERY_RELEASE_2026-12-19.md)
 8. [Requirement traceability matrix](THUE_TNCN_HCSN_2026_P1/audit/REQUIREMENT_TRACEABILITY_2026-12-19.md)
+9. [P0 workflow post-run forensic review — 23/12/2026](THUE_TNCN_HCSN_2026_P1/audit/P0_RUN_REVIEW_2026-12-23.md)
 
 ## Baseline branches
 
@@ -31,8 +32,12 @@ Do not merge or publish from this branch until all release gates are independent
 
 ## Evidence and CI
 
-- P2 platform CI: [run 50463195826](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50463195826) — PASS for the tested foundation scope only.
-- Official source extraction/comparison: [latest run 50464770786](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464770786) — last verified QUEUED; no result/artifact yet.
+**Latest recorded blocker count:** 27 (includes BLK-026 P0 extraction pipeline and BLK-027 duplicate source ID).
+
+- P2 baseline CI: [run 50463195826](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50463195826) — PASS for the tested foundation scope only.
+- P2 recovery CI: [run 50464467872](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464467872) — PASS on commit `6a576f3e...`; migration, Compose, RLS smoke, Ruff and pytest only.
+- Official source extraction/comparison: [run 50464770786](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464770786) — completed with conclusion `cancelled` at the 90-minute job limit. A partial artifact exists; it contains only NĐ252 Gazette PDF, native text 133/133 pages and OCR 51/133 pages. No page-pair comparison or complete P0 manifest. [Artifact](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/actions/runs/50464770786/artifacts/17303791292).
+- P0 post-run forensic review: [P0_RUN_REVIEW_2026-12-23.md](THUE_TNCN_HCSN_2026_P1/audit/P0_RUN_REVIEW_2026-12-23.md).
 - Draft platform PR: [PR #1](https://github.com/ketoannhung221-bot/THUE_TNCN_TT89/pull/1) — not merged; no independent review recorded.
 
 ## Data and safety boundary
